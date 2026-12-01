@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    @apply bg-[#f8fafc] text-slate-900 antialiased selection:bg-blue-600 selection:text-white dark:bg-[#0b0f19] dark:text-slate-100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  /* Tactile click feel on interactive buttons */
+  button:not(:disabled),
+  a[download] {
+    @apply transition-all duration-150 active:scale-[0.97];
+  }
+
+  /* Prevent native number input spin arrows from overlapping digits */
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle architectural dot matrix for hero header */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark .bg-dot-matrix {
+  background-image: radial-gradient(
+    rgba(96, 165, 250, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Executive Royal Blue range slider */
+input[type="range"] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-blue-600 transition-all hover:bg-slate-300 dark:bg-slate-800 dark:accent-blue-500 dark:hover:bg-slate-700;
+}
