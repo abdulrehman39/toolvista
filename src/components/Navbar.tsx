@@ -18,6 +18,14 @@ export function Navbar() {
     setCommandOpen,
   } = useAppPreferences();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLocalDev, setIsLocalDev] = useState(false);
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const h = window.location.hostname;
+      setIsLocalDev(h === "localhost" || h === "127.0.0.1");
+    }
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0b0f19]/90">
@@ -92,18 +100,20 @@ export function Navbar() {
             <Search className="h-4 w-4" />
           </button>
 
-          <button
-            type="button"
-            onClick={toggleAdPreview}
-            title="Toggle AdSense layout placeholders"
-            className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition lg:inline-flex ${
-              showAdPreview
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-200 bg-transparent text-slate-500 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            Ads: {showAdPreview ? "On" : "Off"}
-          </button>
+          {isLocalDev && (
+            <button
+              type="button"
+              onClick={toggleAdPreview}
+              title="Toggle AdSense layout placeholders (Local Dev Only)"
+              className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition lg:inline-flex ${
+                showAdPreview
+                  ? "border-blue-600 bg-blue-600 text-white"
+                  : "border-slate-200 bg-transparent text-slate-500 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+            >
+              Ads: {showAdPreview ? "On" : "Off"}
+            </button>
+          )}
 
           <button
             type="button"
