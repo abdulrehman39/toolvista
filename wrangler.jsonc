@@ -2,6 +2,18 @@
   // Cloudflare Workers Static Assets configuration for ToolVista
   "name": "toolvista",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "toolvista.app",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.toolvista.app",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {
