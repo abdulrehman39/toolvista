@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers Static Assets configuration for ToolVista
+  "name": "toolvista",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
