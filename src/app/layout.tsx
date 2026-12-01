@@ -35,6 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const { enableLiveAds, publisherId } = SITE_CONFIG.adsense;
+  const { gtmId, gaMeasurementId } = SITE_CONFIG.analytics;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -49,6 +50,53 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
+
+        {gtmId && (
+          <>
+            <Script
+              id="gtm-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                `,
+              }}
+            />
+            <Script
+              id="gtm-script"
+              async
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            />
+          </>
+        )}
+
+        {gaMeasurementId && (
+          <>
+            <Script
+              id="ga4-script"
+              async
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+            />
+            <Script
+              id="ga4-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${gaMeasurementId}');
+                `,
+              }}
+            />
+          </>
+        )}
+
         {enableLiveAds && !publisherId.includes("00000000") && (
           <Script
             async
@@ -59,6 +107,16 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-screen flex flex-col font-sans">
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
         <Providers>
           <Navbar />
           <CommandPalette />

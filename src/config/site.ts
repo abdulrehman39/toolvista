@@ -48,6 +48,11 @@ export const SITE_CONFIG = {
   domain: "https://toolvista.app",
   contactEmail: "support@toolvista.app",
 
+  analytics: {
+    gtmId: "GTM-P6K2JZ2D",
+    gaMeasurementId: "", // Optional G-XXXXXXXXXX direct GA4 ID
+  },
+
   adsense: {
     defaultAdPreview: false,
     enableLiveAds: false,
