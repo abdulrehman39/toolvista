@@ -2,8 +2,24 @@
 
 import React, { useMemo, useState } from "react";
 
-const SAMPLE_JWT =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzkwMjEwIiwibmFtZSI6IlJlaG1hbiBEZXYiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjQ0NjA4MDAsImV4cCI6MTg5MzQ1NjAwMH0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+function toBase64Url(obj: Record<string, unknown>) {
+  return btoa(JSON.stringify(obj))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function createDemoJwt() {
+  const header = { alg: "HS256", typ: "JWT" };
+  const payload = {
+    sub: "demo_user_101",
+    name: "Sample Developer",
+    role: "viewer",
+    iat: 1764460800,
+    exp: 1893456000,
+  };
+  return `${toBase64Url(header)}.${toBase64Url(payload)}.example_demo_signature_placeholder`;
+}
 
 function decodeBase64Url(segment: string) {
   let b64 = segment.replace(/-/g, "+").replace(/_/g, "/");
@@ -14,7 +30,7 @@ function decodeBase64Url(segment: string) {
 }
 
 export function JwtDecoderClient() {
-  const [token, setToken] = useState(SAMPLE_JWT);
+  const [token, setToken] = useState(() => createDemoJwt());
 
   const parsed = useMemo(() => {
     const clean = token.trim().replace(/^Bearer\s+/i, "");
