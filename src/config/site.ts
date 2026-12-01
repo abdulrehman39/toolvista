@@ -50,7 +50,7 @@ export const SITE_CONFIG = {
 
   analytics: {
     gtmId: "GTM-P6K2JZ2D",
-    gaMeasurementId: "", // Optional G-XXXXXXXXXX direct GA4 ID
+    gaMeasurementId: "G-GT5QGKB8RN",
   },
 
   adsense: {

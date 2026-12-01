@@ -51,50 +51,38 @@ export default function RootLayout({
           rel="stylesheet"
         />
 
-        {gtmId && (
-          <>
-            <Script
-              id="gtm-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                `,
-              }}
-            />
-            <Script
-              id="gtm-script"
-              async
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-            />
-          </>
+        {gaMeasurementId && (
+          <Script
+            id="ga4-script"
+            async
+            strategy="afterInteractive"
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          />
         )}
 
-        {gaMeasurementId && (
-          <>
-            <Script
-              id="ga4-script"
-              async
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-            />
-            <Script
-              id="ga4-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${gaMeasurementId}');
-                `,
-              }}
-            />
-          </>
+        {gtmId && (
+          <Script
+            id="gtm-script"
+            async
+            strategy="afterInteractive"
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          />
+        )}
+
+        {(gaMeasurementId || gtmId) && (
+          <Script
+            id="google-analytics-init"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                ${gaMeasurementId ? `gtag('config', '${gaMeasurementId}');` : ""}
+                ${gtmId ? `window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});` : ""}
+              `,
+            }}
+          />
         )}
 
         {enableLiveAds && !publisherId.includes("00000000") && (
