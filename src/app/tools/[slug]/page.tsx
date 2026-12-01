@@ -16,12 +16,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = getToolBySlug(slug);
+  const doc = TOOL_DOCS[slug];
   if (!tool) return {};
+
   const url = `${SITE_CONFIG.domain}/tools/${tool.slug}`;
+  const pageTitle = doc?.seoTitle || tool.name;
+  const pageDesc = doc?.seoDescription || tool.description;
+
   return {
-    title: tool.name,
-    description: tool.description,
-    keywords: tool.keywords,
+    title: pageTitle,
+    description: pageDesc,
+    keywords: [...tool.keywords, "free online tool", "toolvista"],
     alternates: {
       canonical: `/tools/${tool.slug}`,
     },
@@ -29,13 +34,22 @@ export async function generateMetadata({
       type: "website",
       url,
       siteName: SITE_CONFIG.name,
-      title: `${tool.name} | ${SITE_CONFIG.name}`,
-      description: tool.description,
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: pageDesc,
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${tool.name} — ${SITE_CONFIG.name}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.name} | ${SITE_CONFIG.name}`,
-      description: tool.description,
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: pageDesc,
+      images: ["/og-image.png"],
     },
   };
 }

@@ -3,26 +3,23 @@ import { SITE_CONFIG } from "@/config/site";
 import { ContactFormClient } from "@/components/ContactFormClient";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact ${SITE_CONFIG.name} for feedback, bug reports, or inquiries.`,
+  title: `Contact ${SITE_CONFIG.name} — Support, Feedback & Tool Requests`,
+  description: `Get in touch with the ${SITE_CONFIG.name} team for new calculator requests, bug reports, or business and advertising inquiries.`,
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Contact
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900/50">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Contact Us
         </h1>
-        <p className="mt-2 mb-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Have a feature request or spotted an issue? Send a note below or email{" "}
-          <a
-            href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="font-medium text-zinc-900 underline underline-offset-2 dark:text-zinc-100"
-          >
-            {SITE_CONFIG.contactEmail}
-          </a>
-          .
+        <p className="mt-2 mb-6 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Have a suggestion for a new utility, spotted a calculation edge case,
+          or have an advertising question? Reach out below.
         </p>
         <ContactFormClient />
       </div>

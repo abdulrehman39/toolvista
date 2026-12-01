@@ -45,22 +45,66 @@ export function ToolLayout({
   const relatedTools = [...sameCategoryOthers, ...others].slice(0, 3);
   const accent = CATEGORY_ACCENTS[tool.category];
 
+  const toolUrl = `${SITE_CONFIG.domain}/tools/${tool.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: SITE_CONFIG.name,
+            item: SITE_CONFIG.domain,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: tool.categoryLabel,
+            item: `${SITE_CONFIG.domain}/?cat=${tool.category}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tool.name,
+            item: toolUrl,
+          },
+        ],
+      },
+      {
         "@type": "WebApplication",
-        name: tool.name,
+        name: `${tool.name} — ${SITE_CONFIG.name}`,
         description: tool.description,
         applicationCategory: "UtilitiesApplication",
-        operatingSystem: "All",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript. Works in all modern browsers.",
+        isAccessibleForFree: true,
         offers: {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
         },
-        url: `${SITE_CONFIG.domain}/tools/${tool.slug}`,
+        url: toolUrl,
+        publisher: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.domain,
+        },
       },
+      ...(steps && steps.length > 0
+        ? [
+            {
+              "@type": "HowTo",
+              name: `How to use ${tool.name}`,
+              step: steps.map((s, idx) => ({
+                "@type": "HowToStep",
+                position: idx + 1,
+                text: s,
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({

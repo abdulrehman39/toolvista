@@ -32,6 +32,7 @@ export type ToolIconName =
 export interface ToolMeta {
   slug: string;
   name: string;
+  seoTitle?: string;
   shortName: string;
   description: string;
   category: ToolCategory;
@@ -44,7 +45,7 @@ export interface ToolMeta {
 
 export const SITE_CONFIG = {
   name: "ToolVista",
-  tagline: "All-in-One Browser Utility & Developer Box",
+  tagline: "Free Online Tools, Calculators, PDF & Developer Utilities",
   domain: "https://toolvista.app",
   contactEmail: "support@toolvista.app",
 

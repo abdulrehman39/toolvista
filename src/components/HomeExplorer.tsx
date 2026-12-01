@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Search,
   ArrowUpRight,
@@ -184,11 +184,19 @@ function SpotlightToolCard({
 
 export function HomeExplorer() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [activeCat, setActiveCat] = useState<"all" | ToolCategory>("all");
   const [compactView, setCompactView] = useState(false);
   const { pinnedSlugs, togglePin, recentSlugs } = useAppPreferences();
+
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    if (qParam !== null) {
+      setQuery(qParam);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -489,6 +497,69 @@ export function HomeExplorer() {
           format="rectangle"
           label="Mid-Directory Display Unit"
         />
+
+        {/* Brand & Semantic SEO Authority Block */}
+        <section className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/40">
+          <h2 className="font-display text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+            Why Choose ToolVista for Free Online Tools &amp; Calculators?
+          </h2>
+          <div className="mt-3 grid gap-6 text-xs leading-6 text-slate-600 sm:grid-cols-2 sm:text-sm dark:text-slate-400">
+            <p>
+              <strong>ToolVista (toolvista.app)</strong> is an all-in-one suite
+              of fast, free online tools engineered for students, developers,
+              designers, business owners, and everyday web users. From accurate{" "}
+              <Link
+                href="/tools/emi-calculator"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                EMI &amp; Loan Calculators
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/tools/gst-margin-calculator"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                GST / Profit Margin Calculators
+              </Link>{" "}
+              to instant{" "}
+              <Link
+                href="/tools/image-compressor"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Image Compression
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/tools/image-to-pdf"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Multi-Image to PDF conversion
+              </Link>
+              , every utility opens immediately with zero account registration,
+              zero watermarks, and zero daily limits.
+            </p>
+            <p>
+              Unlike traditional cloud utilities that upload your private files
+              to remote servers, ToolVista processes images, PDFs, QR codes,{" "}
+              <Link
+                href="/tools/jwt-decoder"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                JWT tokens
+              </Link>
+              , and{" "}
+              <Link
+                href="/tools/password-generator"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                cryptographic passwords
+              </Link>{" "}
+              100% locally inside your web browser using HTML5 Canvas and Web
+              Crypto APIs—delivering desktop-grade speed and complete data
+              privacy on mobile and desktop alike.
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   );
