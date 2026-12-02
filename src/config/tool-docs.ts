@@ -675,4 +675,479 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
       },
     ],
   },
+
+  "invoice-generator": {
+    seoTitle:
+      "Free PDF Invoice Generator Online — Instant A4 Download (No Watermark)",
+    seoDescription:
+      "Create and download clean, watermark-free A4 PDF invoices online in seconds. Add custom logo, line items, discounts, and GST/VAT tax 100% free in your browser.",
+    guideTitle:
+      "How to Create Professional A4 PDF Invoices Online Without Sign-Up",
+    guideParagraphs: [
+      "Freelancers, consultants, agencies, and small businesses often need to send a clean PDF invoice immediately without registering for paid accounting software or dealing with watermarked templates. ToolVista's Free PDF Invoice Generator builds crisp vector A4 invoices directly inside your browser.",
+      "Customize your currency symbol (USD, GBP, EUR, PKR, INR, AED), upload your company logo, itemize billable hours or deliverables, apply percentage discounts and GST/VAT/Sales Tax, and attach bank wire, Wise, Payoneer, or Stripe payment instructions.",
+      "Because PDF generation runs locally on your device, client names, billing addresses, and contract rates never leave your browser tab.",
+    ],
+    formulaBox: {
+      title: "Invoice Discount & Tax Calculation Formula",
+      expression:
+        "Grand Total = (Subtotal − Discount) + ((Subtotal − Discount) × Tax %)",
+      caption:
+        "Discounts are deducted from the itemized subtotal before calculating GST, VAT, or sales tax.",
+    },
+    steps: [
+      "Enter your Invoice Number, Currency, Issue Date, Due Date, and optional Brand Logo.",
+      "Fill in your Sender (From) and Client (Bill To) business details.",
+      "Add line items with quantities and unit rates, plus optional Discount % and Tax %.",
+      "Click Download A4 PDF Invoice to save a print-ready, watermark-free PDF.",
+    ],
+    faqs: [
+      {
+        question: "Does ToolVista add a watermark to downloaded PDF invoices?",
+        answer:
+          "No. Every generated A4 PDF invoice is 100% clean, professional, and watermark-free for commercial and freelance billing.",
+      },
+      {
+        question: "Are my client billing details uploaded to a server?",
+        answer:
+          "Never. Your logo, line items, and totals are assembled into a PDF strictly inside your local browser memory.",
+      },
+      {
+        question: "Which currencies and tax systems are supported?",
+        answer:
+          "You can bill in USD ($), GBP (£), EUR (€), PKR (Rs), INR (₹), or AED and apply any custom GST, VAT, or Sales Tax percentage.",
+      },
+    ],
+  },
+
+  "payment-fee-calculator": {
+    seoTitle:
+      "PayPal, Stripe, Fiverr & Upwork Fee Calculator — Reverse Invoice Gross-Up",
+    seoDescription:
+      "Calculate exact Stripe, PayPal, Fiverr (20%), Upwork (10%), and Wise gateway fees. Find net payout or exact reverse invoice amount to receive your target payout.",
+    guideTitle:
+      "Master Payment Gateway Fees & Reverse Invoice Gross-Up Math",
+    guideParagraphs: [
+      "Payment processors and freelance marketplaces deduct percentage fees plus fixed per-transaction charges before funds hit your bank account. When a client agrees to pay $1,000, standard Stripe (2.9% + $0.30) or international PayPal (4.4% + $0.30) deductions quietly trim dozens of dollars off your net payout.",
+      "A common mistake freelancers make when passing fees to clients is simply adding 2.9% on top of $1,000 ($1,029)—which still leaves you short because Stripe charges 2.9% on the new $1,029 total! ToolVista uses exact algebraic gross-up math so your net payout lands on the exact cent you want.",
+      "Switch instantly between Stripe Domestic, Stripe International, PayPal Standard, PayPal International, Fiverr (20%), Upwork (10%), Wise, or custom merchant rates.",
+    ],
+    formulaBox: {
+      title: "Exact Reverse Invoice (Gross-Up) Formula",
+      expression:
+        "Charge Client = (Target Net Payout + Fixed Fee) ÷ (1 − Percentage Fee)",
+      caption:
+        "Example: To receive exactly $1,000.00 net after 2.9% + $0.30, invoice ($1000 + $0.30) ÷ (1 − 0.029) = $1,030.18.",
+    },
+    steps: [
+      "Select a payment platform preset (Stripe, PayPal, Fiverr, Upwork, Wise) or customize % + fixed fee.",
+      "Choose 'Fee from Charge' (what you keep) or 'Reverse Gross-Up' (what to invoice).",
+      "Enter the transaction amount to see exact gateway deduction, effective fee %, and net payout.",
+    ],
+    faqs: [
+      {
+        question: "Why can't I just add 2.9% + $0.30 to pass Stripe fees to a client?",
+        answer:
+          "Because the processor charges its percentage fee on the total invoiced amount, including the extra fee itself. Dividing by (1 − rate) solves the exact gross-up amount.",
+      },
+      {
+        question: "How much commission do Fiverr and Upwork deduct?",
+        answer:
+          "Fiverr deducts a flat 20% seller service fee on orders, while Upwork charges a 10% freelancer service fee on standard contracts.",
+      },
+      {
+        question: "Can I enter custom local merchant or card machine rates?",
+        answer:
+          "Yes—edit the Percentage Fee (%) and Fixed Fee fields directly to model Payoneer, Razorpay, Paystack, JazzCash, or custom POS rates.",
+      },
+    ],
+  },
+
+  "compound-interest-calculator": {
+    seoTitle:
+      "Compound Interest & SIP Investment Calculator — Yearly Wealth Table",
+    seoDescription:
+      "Calculate compound interest, monthly SIP contributions, inflation-adjusted real returns, and year-by-year investment growth across USD, PKR, INR, GBP, and EUR.",
+    guideTitle:
+      "How Compound Interest & Monthly SIP Contributions Multiply Wealth",
+    guideParagraphs: [
+      "Albert Einstein famously called compound interest the eighth wonder of the world because reinvested returns generate their own future returns. Combining an initial lump-sum principal with disciplined monthly Systematic Investment Plan (SIP) deposits creates exponential wealth curves over 10, 20, and 30 years.",
+      "ToolVista models daily, monthly, quarterly, and annual compounding frequencies while optionally adjusting your final maturity value for annual inflation—showing what your future nest egg is truly worth in today's purchasing power.",
+      "Inspect the Principal vs. Profit bar and year-by-year growth schedule to see the exact crossover year where annual investment returns exceed your annual cash contributions.",
+    ],
+    formulaBox: {
+      title: "Compound Principal + Recurring Monthly Contribution Formula",
+      expression:
+        "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]",
+      caption:
+        "Where P = Initial Deposit, PMT = Periodic Contribution, r = Annual Return Rate, n = Compounding Frequency, and t = Years.",
+    },
+    steps: [
+      "Pick your currency and enter Initial Investment plus Monthly SIP Contribution.",
+      "Set Expected Annual Return (%), Investment Horizon (Years), and Compounding Frequency.",
+      "Optionally enter an expected Inflation Rate (%) to view real purchasing-power value.",
+      "Review total invested capital, total compound profit, and the year-by-year table.",
+    ],
+    faqs: [
+      {
+        question: "What is the Rule of 72 in compound investing?",
+        answer:
+          "Dividing 72 by your annual rate of return estimates how many years it takes to double a lump-sum investment—for example, at 12% annual return, money doubles in roughly 6 years.",
+      },
+      {
+        question: "Why check inflation-adjusted maturity value?",
+        answer:
+          "Nominal currency balances look larger decades ahead, whereas subtracting inflation reveals real today's-money purchasing power.",
+      },
+      {
+        question: "Does monthly compounding beat annual compounding?",
+        answer:
+          "Yes. More frequent compounding reinvests earned interest earlier inside each year, producing a higher Effective Annual Yield (APY).",
+      },
+    ],
+  },
+
+  "salary-roas-calculator": {
+    seoTitle:
+      "Salary Tax Calculator (Pakistan FBR / Global) & Ecommerce ROAS Break-Even",
+    seoDescription:
+      "Calculate monthly and annual net take-home salary after Pakistan FBR salaried slabs or custom income tax, plus Ecommerce Break-Even ROAS and net ad profit.",
+    guideTitle:
+      "Net Take-Home Salary Tax Breakdown & Ecommerce ROAS Profitability",
+    guideParagraphs: [
+      "Whether negotiating a job offer or scaling Facebook, TikTok, and Google Ads campaigns, knowing your true net bottom line after taxes and ad costs is critical. ToolVista pairs an instant Salary Take-Home Calculator with an Ecommerce ROAS & CPA Break-Even Analyzer.",
+      "In Salary mode, compute progressive Pakistan FBR salaried income tax slabs automatically from monthly gross pay—or switch to Custom Flat/Effective Tax % for international remote salaries in USD, GBP, EUR, AED, or INR.",
+      "In Ecommerce ROAS mode, enter Selling Price, Product COGS + Shipping + Gateway Cost, and Ad Spend to uncover your exact Break-Even ROAS multiplier, Maximum Allowable CPA, and real net profit per order.",
+    ],
+    formulaBox: {
+      title: "Ecommerce Break-Even ROAS & Profit Margin Formulas",
+      expression:
+        "Break-Even ROAS = 1 ÷ Profit Margin %   |   Max CPA = Selling Price − Total Unit Cost",
+      caption:
+        "Example: A $50 product with $30 landed & fulfillment cost has a $20 margin (40%), requiring at least 2.50x ROAS to break even.",
+    },
+    steps: [
+      "Choose 'Salary & Income Tax' or 'Ecommerce ROAS & Profit' at the top.",
+      "For Salary: enter monthly gross income to see annual tax, monthly deduction, and net take-home pay.",
+      "For Ecommerce: enter product price, unit COGS/fulfillment cost, ad spend, and orders to view Break-Even ROAS and net profit.",
+    ],
+    faqs: [
+      {
+        question: "What is a good Break-Even ROAS for dropshipping or D2C brands?",
+        answer:
+          "Most healthy D2C products maintain a 40%–65% gross margin before ads, corresponding to a Break-Even ROAS between 1.54x and 2.50x. Any campaign ROAS above break-even generates net profit.",
+      },
+      {
+        question: "How are Pakistan salaried tax slabs applied?",
+        answer:
+          "Monthly gross salary is annualized (× 12), matched against progressive FBR salaried income brackets, and divided by 12 to show exact monthly withholding tax and net take-home salary.",
+      },
+      {
+        question: "Can remote contractors calculate custom tax rates?",
+        answer:
+          "Yes—switch Tax Regime to Custom Effective Tax % to model 1% IT export withholding, UAE 0% personal tax, or custom US/UK effective brackets.",
+      },
+    ],
+  },
+
+  "pdf-merger-splitter": {
+    seoTitle:
+      "Merge PDF & Split PDF Online Free — 100% Private Browser PDF Combiner",
+    seoDescription:
+      "Combine multiple PDF files in custom order or split, extract, and delete specific PDF pages 100% locally in your browser with zero file uploads or watermarks.",
+    guideTitle:
+      "Combine, Extract & Remove PDF Pages Locally Without Uploading Confidential Files",
+    guideParagraphs: [
+      "Bank statements, university transcripts, legal contracts, tax filings, and signed NDAs should never be uploaded to unknown cloud PDF servers. ToolVista's PDF Merger & Page Splitter executes binary PDF assembly directly inside your browser using client-side WebAssembly/JS page manipulation.",
+      "In Merge PDFs mode, drop two or more PDF files, reorder them with Up/Down controls, inspect individual page counts, and export a single unified PDF document in one click.",
+      "In Split / Delete Pages mode, load any multi-page PDF and specify exact page numbers or ranges (such as '1-3, 5, 8-10') to either extract only those pages into a new PDF or remove unwanted pages cleanly.",
+    ],
+    steps: [
+      "Choose 'Merge Multiple PDFs' or 'Extract / Delete Pages'.",
+      "Drop your PDF files—page counts are read locally in milliseconds.",
+      "Reorder files (for Merge) or type page ranges like 1-3, 5 (for Split/Delete).",
+      "Click Download PDF to save your combined or trimmed file with zero watermarks.",
+    ],
+    faqs: [
+      {
+        question: "Are my confidential PDFs uploaded to any server?",
+        answer:
+          "Never. All PDF reading, merging, and page extraction happen 100% inside your device's RAM—making it safe for banking, medical, and legal documents.",
+      },
+      {
+        question: "Is there a file count limit or watermark?",
+        answer:
+          "There are no artificial file count caps, sign-up walls, or watermarks—your only limit is your browser's available memory.",
+      },
+      {
+        question: "Does merging preserve vector text and original PDF quality?",
+        answer:
+          "Yes! Pages are copied directly at the PDF object level without rasterizing text, keeping selectable text and crisp vector graphics intact.",
+      },
+    ],
+  },
+
+  "passport-photo-maker": {
+    seoTitle:
+      "Free Online Passport & Visa Photo Maker — 2x2 US, 35x45mm UK/PK & 4x6 Print Sheet",
+    seoDescription:
+      "Crop biometric passport, visa, and ID card photos (US 2×2 inch, UK/Schengen/Pakistan NADRA 35×45mm) at 300 DPI and generate printable 4×6 photo sheets free.",
+    guideTitle:
+      "Create Biometric 300 DPI Passport & Visa Photos + 4×6 Printable Sheets at Home",
+    guideParagraphs: [
+      "Airport photo booths and studio chains charge steep markups for basic passport and visa photos. With a well-lit smartphone portrait against a plain wall, ToolVista lets you align, zoom, and export official 300 DPI biometric ID photos in under a minute.",
+      "Select official presets including US & India Visa (2×2 inch / 600×600 px), UK, Europe Schengen, Australia & Pakistan NADRA/Passport (35×45 mm / 413×531 px), Canada Passport (50×70 mm), or UAE/China Visa (33×48 mm) with a live head-and-chin alignment oval.",
+      "Need physical prints? Click Download 4×6\" Print Sheet (1800×1200 px at 300 DPI) to tile multiple cut-ready photos onto a standard postcard sheet that costs pennies to print at any photo lab.",
+    ],
+    steps: [
+      "Upload a clear front-facing portrait photo taken in even lighting.",
+      "Select your target country preset (2×2\" US, 35×45mm UK/Schengen/PK, etc.).",
+      "Adjust Zoom and Horizontal/Vertical sliders so your head fits inside the biometric guide oval.",
+      "Download the Single 300 DPI Photo (for online portals) or the 4×6\" Printable Sheet.",
+    ],
+    faqs: [
+      {
+        question: "What pixel resolution is a 2×2 inch or 35×45mm photo at 300 DPI?",
+        answer:
+          "At standard 300 DPI print density, a 2×2 inch US passport photo is 600×600 pixels, and a 35×45mm UK/Schengen/Pakistan photo is 413×531 pixels.",
+      },
+      {
+        question: "How many passport photos fit on a 4×6 inch sheet?",
+        answer:
+          "Our 300 DPI 4×6 inch sheet arranges 6 to 8 photos cleanly with subtle crop cut-lines so you can trim them accurately with scissors or a paper cutter.",
+      },
+      {
+        question: "Are my personal portrait photos kept private?",
+        answer:
+          "100% private—all cropping and canvas rendering happen locally inside your browser without uploading your face or ID photo anywhere.",
+      },
+    ],
+  },
+
+  "image-cropper-exif": {
+    seoTitle:
+      "Free Online Image Cropper & EXIF Metadata / GPS Location Remover",
+    seoDescription:
+      "Crop images to 1:1, 16:9, 4:5, 9:16, or custom ratios, rotate/flip photos, and strip hidden EXIF camera & GPS location metadata locally in your browser.",
+    guideTitle:
+      "Precision Social Aspect-Ratio Cropping & Zero-Leak EXIF GPS Scrubbing",
+    guideParagraphs: [
+      "Smartphone photos embed invisible EXIF metadata headers containing exact GPS latitude/longitude coordinates, capture timestamps, and device serial details. Sharing uncleaned originals on forums, marketplaces, or public websites can unintentionally reveal where you live or work.",
+      "ToolVista combines precision aspect-ratio framing (1:1 Square, 16:9 YouTube/Widescreen, 4:5 Instagram Portrait, 9:16 Reels/TikTok, and Freeform) with clean HTML5 Canvas re-encoding that permanently strips all EXIF, IPTC, and GPS metadata.",
+      "Rotate 90°, mirror horizontally, choose JPEG, PNG, or modern WebP output, and download a clean, privacy-safe image immediately.",
+    ],
+    steps: [
+      "Drop or select any JPG, PNG, or WebP image from your device.",
+      "Pick an aspect ratio preset (1:1, 16:9, 4:5, 9:16, or Free) and fine-tune crop zoom/offset or rotation.",
+      "Choose output format (WebP, JPEG, or PNG) and click Export Clean Image (EXIF Stripped).",
+    ],
+    faqs: [
+      {
+        question: "How does re-encoding remove EXIF and GPS location data?",
+        answer:
+          "Drawing image pixels onto an HTML5 Canvas copies only pure RGB/RGBA pixel values and writes a brand-new image file without copying any camera EXIF, GPS, or thumbnail headers.",
+      },
+      {
+        question: "Which aspect ratio is best for Instagram, YouTube, and LinkedIn?",
+        answer:
+          "Use 16:9 for YouTube thumbnails and blog headers, 1:1 or 4:5 for Instagram and LinkedIn feed posts, and 9:16 for Reels, Shorts, and Stories.",
+      },
+      {
+        question: "Can I strip EXIF metadata without cropping my image?",
+        answer:
+          "Yes—leave Crop Scale at 100% on Original Ratio and export directly to download the full-frame image completely free of EXIF metadata.",
+      },
+    ],
+  },
+
+  "favicon-generator": {
+    seoTitle:
+      "Free Favicon & PWA App Icon Generator — 16x16 to 512x512 PNG + HTML Tags",
+    seoDescription:
+      "Generate crisp website favicons (16×16, 32×32, 48×48), Apple Touch Icons (180×180), and Android PWA icons (192×192, 512×512) from text/initials or logo upload.",
+    guideTitle:
+      "Generate Every Favicon, Apple Touch Icon & Web Manifest Asset in Seconds",
+    guideParagraphs: [
+      "Every production website and Progressive Web App (PWA) needs a complete set of crisp icons so browser tabs, Google mobile search snippets, iOS home screens, and Android app drawers display sharp branding instead of a generic globe.",
+      "Design a clean monogram badge using 1–3 brand initials, custom background and text colors, and adjustable corner radius—or upload your existing square SVG/PNG logo—and preview all 6 standard icon dimensions simultaneously.",
+      "Download individual PNG sizes (including Google Search's recommended 48×48 multiple, 180×180 Apple Touch Icon, and 192/512px PWA icons) alongside ready-to-paste HTML `<link>` tags and `site.webmanifest` JSON.",
+    ],
+    steps: [
+      "Choose Text / Monogram Badge or upload your own square Logo image.",
+      "Customize initials, brand background color, text color, and rounded-corner radius.",
+      "Download 16×16, 32×32, 48×48, 180×180, 192×192, and 512×512 PNGs and copy the `<head>` HTML snippet.",
+    ],
+    faqs: [
+      {
+        question: "What favicon size does Google Search require for search result icons?",
+        answer:
+          "Google Search documentation recommends favicons that are a multiple of 48px square (such as 48×48, 96×96, or 192×192) or a scalable SVG icon.",
+      },
+      {
+        question: "Why do iPhones need a separate 180×180 Apple Touch Icon?",
+        answer:
+          "Safari on iOS uses `<link rel=\"apple-touch-icon\" sizes=\"180x180\">` when users tap 'Add to Home Screen' so the icon appears Retina-sharp.",
+      },
+      {
+        question: "Are my uploaded brand logos stored anywhere?",
+        answer:
+          "No—all multi-resolution icon resizing runs locally on an HTML5 Canvas inside your browser.",
+      },
+    ],
+  },
+
+  "seo-serp-preview": {
+    seoTitle:
+      "Google SERP Snippet Simulator & Open Graph Meta Tag Generator Online",
+    seoDescription:
+      "Preview how your webpage Title, URL, and Meta Description look on Google Desktop & Mobile Search plus X/WhatsApp/LinkedIn cards with live pixel-width meters.",
+    guideTitle:
+      "Optimize Google Search CTR with Pixel-Accurate Title & Meta Previews",
+    guideParagraphs: [
+      "Google truncates search result titles and meta descriptions based on rendered pixel width (~580px for titles and ~920px desktop / ~680px mobile for descriptions), not a fixed character count. Wide capital letters like 'W' and 'M' consume more horizontal space than narrow characters like 'i' and 'l'.",
+      "ToolVista's Google SERP & Meta Tag Simulator calculates proportional pixel widths in real time as you type, showing exact Desktop and Mobile Google Search cards alongside an Open Graph / X (Twitter) social link preview.",
+      "Once your headline hook and call-to-action fit cleanly without ellipsis truncation, copy the complete `<title>`, canonical, Open Graph (`og:*`), and Twitter Card (`twitter:*`) HTML block in one click.",
+    ],
+    steps: [
+      "Enter your Brand/Site Name, Canonical URL, SEO Title, and Meta Description.",
+      "Watch the live character & pixel-width progress bars turn green in the optimal range.",
+      "Toggle between Google Desktop and Mobile SERP views and check the Social Card preview.",
+      "Click Copy Full Meta + OG HTML to paste directly into your site `<head>`.",
+    ],
+    faqs: [
+      {
+        question: "What is the ideal SEO Title length in 2026?",
+        answer:
+          "Aim for 50–60 characters (under ~580 pixels wide), placing your primary target keyword near the front and your brand name at the end.",
+      },
+      {
+        question: "What is the recommended Open Graph (`og:image`) size?",
+        answer:
+          "Use a 1200×630 pixel PNG or JPG image (1.91:1 aspect ratio) so WhatsApp, LinkedIn, Facebook, Discord, and X render a full-width large summary card.",
+      },
+      {
+        question: "Why does Google sometimes rewrite meta descriptions?",
+        answer:
+          "Google uses your meta description when it directly answers the searcher's query; writing clear, specific 140–160 character summaries with natural keywords maximizes usage.",
+      },
+    ],
+  },
+
+  "json-to-csv": {
+    seoTitle:
+      "Free JSON to CSV (Excel) & CSV to JSON Converter Online — Nested Flattener",
+    seoDescription:
+      "Convert nested JSON arrays into Excel-ready RFC 4180 CSV spreadsheets or parse CSV back to formatted JSON locally in your browser with live table preview.",
+    guideTitle:
+      "Convert Nested API JSON Payloads to Excel CSV Spreadsheets Privately",
+    guideParagraphs: [
+      "Analysts, backend engineers, and growth teams routinely export JSON responses from REST APIs, MongoDB, Supabase, or Stripe webhooks and need them in Excel or Google Sheets immediately. Pasting production customer JSON into cloud converters risks exposing PII and billing records.",
+      "ToolVista flattens nested JSON objects automatically using dot-notation column headers (for example, `billing.currency` and `billing.amount`), properly escapes embedded commas, quotes, and newlines per RFC 4180, and prepends a UTF-8 BOM so Microsoft Excel opens international characters cleanly.",
+      "Switch to CSV → JSON anytime to turn spreadsheet rows back into typed JSON arrays with automatic number and boolean inference.",
+    ],
+    steps: [
+      "Select 'JSON → CSV (Excel)' or 'CSV → JSON' and pick Comma, Semicolon, or Tab delimiter.",
+      "Paste your JSON array or CSV rows into the left editor.",
+      "Inspect the live scrollable spreadsheet table preview below.",
+      "Copy the converted output or click Download .CSV / .JSON.",
+    ],
+    faqs: [
+      {
+        question: "How does the converter handle nested JSON objects?",
+        answer:
+          "Nested objects are recursively flattened into dot-separated column headers (e.g., `user.address.city`), while arrays inside fields are serialized cleanly as JSON strings.",
+      },
+      {
+        question: "Will Microsoft Excel display UTF-8 symbols and currencies properly?",
+        answer:
+          "Yes—downloaded `.csv` files include a UTF-8 Byte Order Mark (BOM) so Excel recognizes £, €, ₹, Urdu/Arabic text, and accented names without garbled characters.",
+      },
+      {
+        question: "Is customer or database data sent over the network?",
+        answer:
+          "Zero bytes leave your browser. Parsing and CSV generation happen 100% locally in JavaScript.",
+      },
+    ],
+  },
+
+  "regex-tester": {
+    seoTitle:
+      "Free Online Regex Tester & Debugger — Live JavaScript Match & Group Inspector",
+    seoDescription:
+      "Test and debug Regular Expressions (RegExp) in real time with inline match highlighting, capture group extraction, g/i/m/s flags, and 1-click validation presets.",
+    guideTitle:
+      "Build, Test & Debug Regular Expressions with Instant Capture Group Feedback",
+    guideParagraphs: [
+      "Writing regular expressions for email validation, log parsing, URL routing, or data scraping is error-prone without visual feedback. A single misplaced quantifier or unescaped slash can silently miss edge cases.",
+      "ToolVista's Regex Tester evaluates patterns instantaneously against your sample text using native ECMAScript RegExp semantics, highlighting every matched substring inline while listing match offsets and numbered capture groups (`$1`, `$2`, ...) below.",
+      "Jumpstart common patterns using built-in 1-click presets for Email Addresses, HTTPS URLs, IPv4 Addresses, ISO Dates (`YYYY-MM-DD`), and CSS Hex Colors.",
+    ],
+    steps: [
+      "Type a regular expression pattern or click a Quick Preset (Email, URL, IPv4, Date, Hex).",
+      "Toggle regex flags (`g` global, `i` case-insensitive, `m` multiline, `s` dotAll).",
+      "Paste sample text to view live highlighted matches and numbered capture groups.",
+      "Click Copy Regex to copy the `/pattern/flags` literal directly into your code.",
+    ],
+    faqs: [
+      {
+        question: "What do the g, i, m, and s regex flags mean?",
+        answer:
+          "`g` finds all matches instead of stopping after the first; `i` ignores uppercase/lowercase differences; `m` lets `^` and `$` match the start/end of every line; `s` allows `.` to match newline characters.",
+      },
+      {
+        question: "How do capture groups (`$1`, `$2`) work?",
+        answer:
+          "Wrapping part of a pattern in parentheses `(...)` extracts that sub-match into a numbered group—for example, `(\\d{4})-(\\d{2})-(\\d{2})` captures year, month, and day separately.",
+      },
+      {
+        question: "What happens if I type an invalid regex syntax?",
+        answer:
+          "Syntax errors (such as unclosed brackets) are caught safely and shown in a clear message banner without crashing your input.",
+      },
+    ],
+  },
+
+  "typing-speed-test": {
+    seoTitle:
+      "Free Online Typing Speed Test (WPM & Accuracy) — Download Score Certificate",
+    seoDescription:
+      "Test your typing speed in Words Per Minute (WPM), Characters Per Minute (CPM), and Accuracy % across 15s, 30s, and 60s modes with a downloadable PNG certificate.",
+    guideTitle:
+      "Measure Your True Net WPM, Accuracy & CPM with Instant Keystroke Feedback",
+    guideParagraphs: [
+      "Fast, accurate touch typing is one of the highest-leverage productivity multipliers for software engineers, writers, students, data-entry specialists, and support teams. Raising your comfortable speed from 45 WPM to 85 WPM saves hundreds of hours at the keyboard every year.",
+      "ToolVista's Typing Speed Test tracks every character in real time with zero input lag—highlighting accurate keystrokes cleanly, underlining typos immediately so you can correct them, and blocking copy-paste for fair scoring.",
+      "Choose a quick 15-second sprint, standard 30-second benchmark, or full 60-second endurance test, then export a crisp 1200×630 HD PNG Typing Speed Certificate to share with colleagues, friends, or job applications.",
+    ],
+    formulaBox: {
+      title: "Standard Net WPM & Accuracy Formula",
+      expression:
+        "Net WPM = (Correct Characters ÷ 5) ÷ Elapsed Minutes   |   Accuracy = Correct ÷ Total Typed",
+      caption:
+        "Internationally standardized typing benchmarks define 1 'word' as exactly 5 characters (including spaces and punctuation).",
+    },
+    steps: [
+      "Select a 15s, 30s, or 60s timer mode (or click New Passage to switch text).",
+      "Click the typing box and start typing—the countdown begins automatically on your first keystroke.",
+      "Maintain high accuracy while watching live Net WPM, Accuracy %, and CPM.",
+      "Click Download Score Certificate PNG to save your verified result card.",
+    ],
+    faqs: [
+      {
+        question: "What is considered a good typing speed in WPM?",
+        answer:
+          "The average computer user types around 40–45 WPM. Professional writers and programmers typically average 65–85 WPM, while advanced touch typists exceed 100+ WPM at 97%+ accuracy.",
+      },
+      {
+        question: "Why is WPM calculated by dividing characters by 5?",
+        answer:
+          "Counting actual words would make passages with short words score artificially higher than technical passages with long words; dividing every 5 characters standardizes difficulty fairly.",
+      },
+      {
+        question: "How can I increase my typing speed quickly?",
+        answer:
+          "Prioritize 97%+ accuracy first without looking down at the keyboard—muscle memory naturally accelerates speed once unnecessary backspace corrections drop.",
+      },
+    ],
+  },
 };

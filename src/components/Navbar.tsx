@@ -84,7 +84,7 @@ export function Navbar() {
           >
             <span className="flex items-center gap-2">
               <Search className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-              Search 21 tools...
+              Search {TOOLS.length} tools...
             </span>
             <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-400 dark:border-slate-700 dark:bg-slate-950">
               Ctrl K

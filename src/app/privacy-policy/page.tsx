@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
             1. 100% Client-Side Tool Execution (Zero File Uploads)
           </h2>
           <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
-            All 21+ calculators, image compressors, multi-image to PDF
+            All 33+ calculators, invoice makers, PDF mergers, image compressors, multi-image to PDF
             converters, QR code generators, color extractors, text diff
             checkers, JSON validators, JWT inspectors, and password generators
             on {SITE_CONFIG.name} run <strong>exclusively inside your local web

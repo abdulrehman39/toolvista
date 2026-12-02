@@ -75,6 +75,8 @@ export function ToolLayout({
       {
         "@type": "WebApplication",
         name: `${tool.name} — ${SITE_CONFIG.name}`,
+        alternateName: tool.keywords,
+        keywords: tool.keywords.join(", "),
         description: tool.description,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Any",

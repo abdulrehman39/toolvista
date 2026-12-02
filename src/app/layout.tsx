@@ -15,20 +15,24 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "21+ fast, free, and 100% private online calculators, code-to-image studios, image compressors, PDF converters, CSS generators, and developer tools in your browser.",
+    "33+ fast, free, and 100% private online tools: PDF Invoice Generator, Merge/Split PDF, EMI & SIP Calculators, PayPal/Stripe Fee Calculator, Passport Photo Maker, Image Compressor, and Developer Utilities.",
   keywords: [
+    "toolvista",
     "online tools",
-    "free web tools",
+    "free online tools",
+    "invoice generator",
+    "merge pdf",
     "emi calculator",
+    "paypal fee calculator",
+    "stripe fee calculator",
+    "passport photo maker",
     "image compressor",
     "image to pdf",
     "qr code generator",
-    "code to image",
-    "json formatter",
+    "typing speed test",
+    "json to csv",
+    "regex tester",
     "jwt decoder",
-    "word counter",
-    "unit converter",
-    "toolvista",
   ],
   alternates: {
     canonical: "/",
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description:
-      "All-in-one browser utility box: EMI Calculator, Code to Image, Image Compressor, PDF Merger, JWT Inspector, Diff Checker, and more.",
+      "33+ browser-native online tools: PDF Invoice Maker, Merge & Split PDF, EMI & Loan Calculator, PayPal/Stripe Fee Calculator, Passport Photo Maker, Image Compressor, and Dev Utilities.",
     images: [
       {
         url: "/og-image.png",
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description:
-      "21+ fast, local-first browser calculators, media converters, and developer utilities.",
+      "33+ fast, local-first browser calculators, PDF/image tools, and developer utilities.",
     images: ["/og-image.png"],
   },
   robots: {

@@ -29,7 +29,7 @@ export default function HomePage() {
         name: SITE_CONFIG.name,
         alternateName: "ToolVista Free Online Tools",
         description:
-          "ToolVista offers 21+ fast, free, and 100% browser-private online tools including EMI & Loan Calculator, Image Compressor, Image to PDF Converter, QR Code Generator, Code to Image Studio, and Developer Utilities.",
+          "ToolVista offers 33+ fast, free, and 100% browser-private online tools including PDF Invoice Generator, Merge & Split PDF, EMI & Loan Calculator, PayPal/Stripe Fee Calculator, Passport Photo Maker, Image Compressor, QR Code Generator, and Developer Utilities.",
         publisher: {
           "@id": `${SITE_CONFIG.domain}/#organization`,
         },

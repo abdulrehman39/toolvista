@@ -21,6 +21,18 @@ import {
   Binary,
   KeyRound,
   Fingerprint,
+  Receipt,
+  CreditCard,
+  TrendingUp,
+  Briefcase,
+  Files,
+  UserSquare2,
+  Crop,
+  AppWindow,
+  SearchCheck,
+  FileSpreadsheet,
+  Regex,
+  Keyboard,
 } from "lucide-react";
 import type { ToolIconName } from "@/config/site";
 
@@ -46,6 +58,18 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: string }>
   Binary,
   KeyRound,
   Fingerprint,
+  Receipt,
+  CreditCard,
+  TrendingUp,
+  Briefcase,
+  Files,
+  UserSquare2,
+  Crop,
+  AppWindow,
+  SearchCheck,
+  FileSpreadsheet,
+  Regex,
+  Keyboard,
 };
 
 export function ToolIcon({

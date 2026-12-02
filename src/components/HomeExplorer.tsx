@@ -506,34 +506,42 @@ export function HomeExplorer() {
           <div className="mt-3 grid gap-6 text-xs leading-6 text-slate-600 sm:grid-cols-2 sm:text-sm dark:text-slate-400">
             <p>
               <strong>ToolVista (toolvista.app)</strong> is an all-in-one suite
-              of fast, free online tools engineered for students, developers,
-              designers, business owners, and everyday web users. From accurate{" "}
+              of 33+ fast, free online tools engineered for students, freelancers,
+              developers, designers, business owners, and everyday web users. From
+              watermark-free{" "}
+              <Link
+                href="/tools/invoice-generator"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                PDF Invoice Generation
+              </Link>
+              ,{" "}
               <Link
                 href="/tools/emi-calculator"
                 className="font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
                 EMI &amp; Loan Calculators
-              </Link>{" "}
-              and{" "}
+              </Link>
+              , and{" "}
               <Link
-                href="/tools/gst-margin-calculator"
+                href="/tools/payment-fee-calculator"
                 className="font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
-                GST / Profit Margin Calculators
+                PayPal / Stripe Fee Calculators
               </Link>{" "}
               to instant{" "}
               <Link
-                href="/tools/image-compressor"
+                href="/tools/pdf-merger-splitter"
                 className="font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
-                Image Compression
+                PDF Merging &amp; Splitting
               </Link>{" "}
               and{" "}
               <Link
-                href="/tools/image-to-pdf"
+                href="/tools/passport-photo-maker"
                 className="font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
-                Multi-Image to PDF conversion
+                300 DPI Passport Photo Cropping
               </Link>
               , every utility opens immediately with zero account registration,
               zero watermarks, and zero daily limits.

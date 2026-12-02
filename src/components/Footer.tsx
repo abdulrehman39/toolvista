@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-zinc-200 bg-white dark:border-zinc-800/90 dark:bg-[#09090b]">
+    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800/90 dark:bg-[#090d16]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
@@ -15,26 +15,26 @@ export function Footer() {
               <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-white">
                 <Terminal className="h-3.5 w-3.5" />
               </div>
-              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
                 {SITE_CONFIG.name}
               </span>
             </Link>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-              {TOOLS.length} browser-native utilities built for speed, accuracy,
-              and local-first privacy.
+            <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              {TOOLS.length} browser-native online tools built for instant speed,
+              precision formulas, and 100% local-first privacy.
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-              Categories
+            <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              Tool Categories
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <ul className="mt-3 space-y-2 text-xs text-slate-500 dark:text-slate-400">
               {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
                 <li key={c.id}>
                   <Link
-                    href="/"
-                    className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                    href={`/?cat=${c.id}`}
+                    className="transition hover:text-blue-600 dark:hover:text-blue-400"
                   >
                     {c.label}
                   </Link>
@@ -44,17 +44,19 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-              Popular Tools
+            <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              Most Searched Tools
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <ul className="mt-3 space-y-2 text-xs text-slate-500 dark:text-slate-400">
               {[
-                "code-to-image",
+                "invoice-generator",
                 "emi-calculator",
+                "payment-fee-calculator",
+                "pdf-merger-splitter",
+                "passport-photo-maker",
                 "image-compressor",
-                "image-to-pdf",
-                "jwt-decoder",
-                "text-diff-checker",
+                "typing-speed-test",
+                "json-to-csv",
               ].map((slug) => {
                 const t = TOOLS.find((x) => x.slug === slug);
                 if (!t) return null;
@@ -62,9 +64,9 @@ export function Footer() {
                   <li key={slug}>
                     <Link
                       href={`/tools/${slug}`}
-                      className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                      className="transition hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      {t.shortName}
+                      {t.name}
                     </Link>
                   </li>
                 );
@@ -73,30 +75,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-              Legal &amp; Info
+            <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              Legal &amp; Company
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <ul className="mt-3 space-y-2 text-xs text-slate-500 dark:text-slate-400">
               <li>
                 <Link
                   href="/about"
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition hover:text-blue-600 dark:hover:text-blue-400"
                 >
-                  About
+                  About {SITE_CONFIG.name}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/contact"
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition hover:text-blue-600 dark:hover:text-blue-400"
                 >
-                  Contact
+                  Contact Support
                 </Link>
               </li>
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   Privacy Policy
                 </Link>
@@ -104,7 +106,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   Terms &amp; Disclaimer
                 </Link>
@@ -112,20 +114,44 @@ export function Footer() {
               <li>
                 <a
                   href="/sitemap.xml"
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition hover:text-blue-600 dark:hover:text-blue-400"
                 >
-                  Sitemap
+                  XML Sitemap
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-zinc-200 pt-6 text-xs text-zinc-400 sm:flex-row dark:border-zinc-800/80 dark:text-zinc-500">
+        {/* Crawl-Depth-1 Complete 33-Tool Internal Link Directory */}
+        <div className="mt-8 border-t border-slate-200/80 pt-6 dark:border-slate-800/80">
+          <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            Complete {SITE_CONFIG.name} Directory ({TOOLS.length} Free Online Tools)
+          </h3>
+          <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            {TOOLS.map((tool, idx) => (
+              <React.Fragment key={tool.slug}>
+                <Link
+                  href={`/tools/${tool.slug}`}
+                  className="transition hover:text-blue-600 hover:underline dark:hover:text-blue-400"
+                >
+                  {tool.shortName}
+                </Link>
+                {idx < TOOLS.length - 1 && (
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+                    •
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-400 sm:flex-row dark:border-slate-800/80 dark:text-slate-500">
           <p>
-            &copy; {year} {SITE_CONFIG.name}. All rights reserved.
+            &copy; {year} {SITE_CONFIG.name} ({SITE_CONFIG.domain.replace("https://", "")}). All rights reserved.
           </p>
-          <p>Press Ctrl+K anywhere to jump between tools</p>
+          <p>Press Ctrl+K anywhere to search all {TOOLS.length} tools</p>
         </div>
       </div>
     </footer>
