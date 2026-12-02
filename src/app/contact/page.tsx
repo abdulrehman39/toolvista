@@ -3,8 +3,8 @@ import { SITE_CONFIG } from "@/config/site";
 import { ContactFormClient } from "@/components/ContactFormClient";
 
 export const metadata: Metadata = {
-  title: `Contact ${SITE_CONFIG.name} — Support, Feedback & Tool Requests`,
-  description: `Get in touch with the ${SITE_CONFIG.name} team for new calculator requests, bug reports, or business and advertising inquiries.`,
+  title: "Contact Support, Feedback & Tool Requests",
+  description: `Contact the ${SITE_CONFIG.name} team for new online calculator requests, bug reports, feature suggestions, or business and advertising inquiries.`,
   alternates: {
     canonical: "/contact",
   },

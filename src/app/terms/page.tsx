@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Use & Legal Disclaimers",
-  description: `Terms of Service, Acceptable Use Policy, and Financial/Health Disclaimers for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}).`,
+  title: "Terms of Use, Service & Legal Disclaimers",
+  description: `Read the official Terms of Service, Acceptable Use Policy, and Financial, Tax, and Health Disclaimers for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}).`,
   alternates: {
     canonical: "/terms",
   },

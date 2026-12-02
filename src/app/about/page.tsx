@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CATEGORIES, SITE_CONFIG, TOOLS } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `About ${SITE_CONFIG.name} — Privacy-First Online Tools & Calculators`,
-  description: `Learn how ${SITE_CONFIG.name} builds fast, accurate, and 100% browser-private online calculators, PDF/image converters, and developer utilities.`,
+  title: "About Us — Privacy-First Online Tools",
+  description: `Learn how ${SITE_CONFIG.name} builds 33+ fast, accurate, and 100% browser-private online calculators, PDF/image converters, and developer utilities.`,
   alternates: {
     canonical: "/about",
   },

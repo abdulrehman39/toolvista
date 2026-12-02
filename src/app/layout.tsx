@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "33+ fast, free, and 100% private online tools: PDF Invoice Generator, Merge/Split PDF, EMI & SIP Calculators, PayPal/Stripe Fee Calculator, Passport Photo Maker, Image Compressor, and Developer Utilities.",
+    "Explore 33+ fast, free online tools on ToolVista: PDF Invoice Maker, Merge PDF, EMI Calculator, Image Compressor, Passport Photo & Dev Utilities.",
   keywords: [
     "toolvista",
     "online tools",
@@ -36,6 +36,15 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   manifest: "/manifest.json",
   openGraph: {

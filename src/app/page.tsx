@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { HomeExplorer } from "@/components/HomeExplorer";
 
@@ -63,9 +63,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
-      <Suspense fallback={null}>
-        <HomeExplorer />
-      </Suspense>
+      <HomeExplorer />
     </>
   );
 }

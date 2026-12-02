@@ -16,7 +16,7 @@ export interface ToolDoc {
 
 export const TOOL_DOCS: Record<string, ToolDoc> = {
   "emi-calculator": {
-    seoTitle: "Free EMI & Loan Calculator Online — Reducing vs Flat Interest Rate",
+    seoTitle: "Free EMI & Loan Calculator (Reducing & Flat)",
     seoDescription:
       "Calculate monthly loan EMI online for Home, Car, Bike, and Personal Loans. Compare Reducing-Balance vs Flat Interest Rate with yearly amortization table.",
     guideTitle: "Complete Guide to Reducing-Balance vs. Flat-Rate Loan EMI",
@@ -58,7 +58,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "gst-margin-calculator": {
-    seoTitle: "Free GST, VAT, Sales Tax & Profit Margin Calculator Online",
+    seoTitle: "Free GST, VAT & Profit Margin Calculator",
     seoDescription:
       "Add exclusive tax or extract reverse inclusive GST/VAT/Sales Tax from gross invoices, plus calculate Gross Profit Margin vs Markup percentage instantly.",
     guideTitle: "How Reverse Inclusive GST/Tax & Profit Margin Formulas Work",
@@ -98,9 +98,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "age-bmi-calculator": {
-    seoTitle: "Exact Age Calculator (Years, Months, Days) & BMI Calculator Online",
+    seoTitle: "Exact Age & Adult BMI Calculator Online",
     seoDescription:
-      "Calculate your exact chronological age from Date of Birth in years, months, days, weeks, and hours, plus check WHO Body Mass Index (BMI) in cm/kg or ft/lbs.",
+      "Calculate exact chronological age from Date of Birth in years, months, days, and hours, plus check WHO Body Mass Index (BMI) in cm/kg or ft/lbs.",
     guideTitle: "Accurate Chronological Age & WHO Body Mass Index Screening",
     guideParagraphs: [
       "Government exam forms, passport and visa applications, school admissions, and retirement portals frequently ask for your exact chronological age in years, months, and days on a specific cutoff date. Counting manually across 28-, 29-, 30-, and 31-day months often introduces off-by-one errors.",
@@ -138,7 +138,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "unit-converter": {
-    seoTitle: "Free Universal Unit Converter — Length, Weight, Temp, Data & Marla/Kanal",
+    seoTitle: "Universal Unit & Marla/Kanal Area Converter",
     seoDescription:
       "Convert Length, Weight, Temperature, Digital Storage (MB/GB/TB), Speed, and Land Area (Sq Ft, Acre, Marla, Kanal) across all units simultaneously.",
     guideTitle: "Simultaneous Multi-Unit Conversion for Science, Tech & Real Estate",
@@ -170,7 +170,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "image-compressor": {
-    seoTitle: "Free Online Image Compressor & WebP Converter — Reduce Photo Size in KB",
+    seoTitle: "Free Image Compressor & WebP Size Reducer",
     seoDescription:
       "Compress JPG, PNG, and WebP images up to 85% smaller right in your browser. Resize photo dimensions and reduce image size in KB with zero server uploads.",
     guideTitle: "Shrink Photo File Sizes Locally Without Uploading Personal Images",
@@ -205,7 +205,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "image-to-pdf": {
-    seoTitle: "Free Image to PDF Converter Online — Merge Multiple JPG/PNG to PDF",
+    seoTitle: "Free Image to PDF Converter (JPG/PNG to PDF)",
     seoDescription:
       "Combine multiple JPG, PNG, and WebP images into a single clean A4 or Letter PDF document online for free. No watermarks, no page limits, 100% private.",
     guideTitle: "Combine Multiple Scans, Notes & Receipts Into One Clean PDF",
@@ -239,7 +239,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "qr-code-generator": {
-    seoTitle: "Free Custom QR Code Generator Online — URL, Wi-Fi & WhatsApp (PNG & SVG)",
+    seoTitle: "Free Custom QR Code Generator (PNG & SVG)",
     seoDescription:
       "Create permanent, non-expiring QR codes for URLs, Wi-Fi auto-connect, and WhatsApp links with custom brand colors. Download high-res PNG or vector SVG.",
     guideTitle: "Generate Permanent Static QR Codes That Never Expire",
@@ -273,7 +273,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "image-color-extractor": {
-    seoTitle: "Image Color Picker & Palette Extractor Online — Get HEX & RGB From Image",
+    seoTitle: "Image Color Picker & HEX Palette Extractor",
     seoDescription:
       "Upload any image or screenshot to extract its dominant HEX/RGB color palette automatically, or click any pixel with the interactive eyedropper.",
     guideTitle: "Extract Dominant Brand Palettes & Sample Exact Pixel Colors",
@@ -301,7 +301,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "youtube-thumbnail-downloader": {
-    seoTitle: "Free YouTube Thumbnail Downloader HD — Save 1280x720 MaxRes Covers",
+    seoTitle: "Free YouTube Thumbnail Downloader (MaxRes HD)",
     seoDescription:
       "Preview and download full-HD 1280×720 MaxRes, SD, HQ, and MQ thumbnails from any YouTube video or Shorts URL instantly for free.",
     guideTitle: "Preview & Grab Official High-Resolution YouTube Video Thumbnails",
@@ -329,7 +329,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "code-to-image": {
-    seoTitle: "Free Code to Image Converter Online — High-DPI Code Screenshot Studio",
+    seoTitle: "Free Code to Image Screenshot Studio (2x PNG)",
     seoDescription:
       "Turn source code snippets into clean, high-resolution 2x PNG window cards for X/Twitter, LinkedIn, GitHub READMEs, and technical slides.",
     guideTitle: "Turn Raw Source Code Into Crisp Retina Presentation Cards",
@@ -357,7 +357,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "post-mockup-generator": {
-    seoTitle: "Social Post & Tweet to Image Mockup Generator Online (Free PNG)",
+    seoTitle: "Social Post & Tweet Mockup Generator (PNG)",
     seoDescription:
       "Design clean social media post cards with custom name, @handle, verified badge, timestamp, and engagement metrics. Export high-res PNG mockups.",
     guideTitle: "Design Clean Social Post Cards for Slides, Marketing & Tutorials",
@@ -384,7 +384,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "css-shadow-glass": {
-    seoTitle: "CSS Box-Shadow & Glassmorphism Generator Online (CSS + Tailwind)",
+    seoTitle: "CSS Box-Shadow & Glassmorphism Generator",
     seoDescription:
       "Visually design smooth CSS box-shadows, corner radii, and frosted backdrop-blur glass surfaces. Copy clean CSS rules or Tailwind utility classes.",
     guideTitle: "Craft Realistic CSS Elevation & Frosted Backdrop-Blur Surfaces",
@@ -412,7 +412,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "color-converter-shades": {
-    seoTitle: "HEX to RGB & HSL Color Converter, 50-900 Shades & WCAG Contrast Checker",
+    seoTitle: "HEX, RGB & HSL Converter + WCAG Contrast",
     seoDescription:
       "Convert HEX, RGB, and HSL colors, generate 10-step Tailwind-style 50–900 tint/shade palettes, and verify WCAG 2.1 AA/AAA text contrast ratios.",
     guideTitle: "Color Space Conversion, Design-System Scales & WCAG Accessibility",
@@ -446,7 +446,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "word-counter": {
-    seoTitle: "Free Online Word Counter, Character Counter, Case Converter & SEO Density",
+    seoTitle: "Free Online Word, Character & Case Counter",
     seoDescription:
       "Count words, characters, sentences, paragraphs, reading time, and top SEO keyword density in real time—plus convert UPPERCASE, lowercase, and Title Case.",
     guideTitle: "Real-Time Writing Metrics, Case Transformation & Keyword Density",
@@ -475,7 +475,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "text-diff-checker": {
-    seoTitle: "Free Online Text Diff Checker — Compare Two Texts or Code Files Line by Line",
+    seoTitle: "Free Online Text & Code Diff Checker",
     seoDescription:
       "Compare original vs modified text, code snippets, JSON, or config files side by side. Highlight added (+) and removed (−) lines privately in your browser.",
     guideTitle: "Spot Exact Line Additions & Deletions Privately Offline",
@@ -503,7 +503,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "slug-lorem-studio": {
-    seoTitle: "URL Slug Generator, Remove Duplicate Lines & Placeholder Text Tool",
+    seoTitle: "URL Slug Generator & Duplicate Line Remover",
     seoDescription:
       "Convert titles into clean SEO URL slugs, deduplicate and sort newline lists alphabetically, or generate clean placeholder paragraphs and sentences.",
     guideTitle: "URL Slugification, List Cleanup & Structured Placeholder Copy",
@@ -531,9 +531,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "password-generator": {
-    seoTitle: "Strong Random Password Generator Online — Cryptographic Web Crypto Entropy",
+    seoTitle: "Strong Cryptographic Password Generator",
     seoDescription:
-      "Generate unbreakable random passwords locally using your browser's hardware Web Crypto API. Customize length (8–64), character pools, and check bit entropy.",
+      "Generate unbreakable random passwords locally using your browser Web Crypto API. Customize length (8–64), character sets, and check bit entropy.",
     guideTitle: "Hardware-Backed Cryptographic Password Generation & Entropy",
     guideParagraphs: [
       "Reusing passwords or relying on human-invented patterns makes accounts vulnerable to automated credential-stuffing and GPU brute-force dictionaries. True password security comes from mathematical randomness (bit entropy) paired with unique credentials per site.",
@@ -565,7 +565,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "json-formatter": {
-    seoTitle: "Free Online JSON Formatter, Validator, Key Sorter & Minifier",
+    seoTitle: "Free Online JSON Formatter, Sorter & Validator",
     seoDescription:
       "Beautify, validate, minify, and alphabetically sort JSON payloads online with exact syntax error messages—100% locally in your browser.",
     guideTitle: "Format, Validate, Sort & Minify API JSON Payloads Safely",
@@ -593,7 +593,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "base64-url-codec": {
-    seoTitle: "Base64 Encoder & Decoder (UTF-8), URL Encoder & HTML Entity Escaper",
+    seoTitle: "UTF-8 Base64, URL & HTML Entity Encoder",
     seoDescription:
       "Encode and decode UTF-8 Base64 strings, URL query components, and HTML entities (&lt;, &gt;, &amp;) instantly in your browser.",
     guideTitle: "Unicode-Safe Base64, URL Query & HTML Entity Encoding",
@@ -621,7 +621,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "jwt-decoder": {
-    seoTitle: "Free Online JWT Decoder & Inspector — Decode JSON Web Tokens Offline",
+    seoTitle: "Free Offline JWT Token Decoder & Inspector",
     seoDescription:
       "Decode JWT Header and Payload claims, check exp/iat expiration timestamps, and inspect Bearer tokens 100% locally in your browser without leaking secrets.",
     guideTitle: "Inspect OAuth & Session JSON Web Tokens Without Server Leaks",
@@ -649,7 +649,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "uuid-hash-timestamp": {
-    seoTitle: "UUID v4 Generator, SHA-256 / SHA-512 Hash Calculator & Unix Timestamp Converter",
+    seoTitle: "UUID v4, SHA-256 Hash & Unix Time Converter",
     seoDescription:
       "Generate bulk cryptographic v4 UUIDs, compute SHA-1, SHA-256, SHA-384, and SHA-512 hex hashes, and convert Unix epoch timestamps to UTC & local dates.",
     guideTitle: "Three Essential Backend Utilities: UUID v4, SHA Digests & Epoch Time",
@@ -677,10 +677,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "invoice-generator": {
-    seoTitle:
-      "Free PDF Invoice Generator Online — Instant A4 Download (No Watermark)",
+    seoTitle: "Free A4 PDF Invoice Generator (No Watermark)",
     seoDescription:
-      "Create and download clean, watermark-free A4 PDF invoices online in seconds. Add custom logo, line items, discounts, and GST/VAT tax 100% free in your browser.",
+      "Create and download watermark-free A4 PDF invoices online in seconds. Add custom logo, line items, discounts, and GST/VAT tax free in your browser.",
     guideTitle:
       "How to Create Professional A4 PDF Invoices Online Without Sign-Up",
     guideParagraphs: [
@@ -721,10 +720,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "payment-fee-calculator": {
-    seoTitle:
-      "PayPal, Stripe, Fiverr & Upwork Fee Calculator — Reverse Invoice Gross-Up",
+    seoTitle: "PayPal, Stripe, Fiverr & Upwork Fee Calculator",
     seoDescription:
-      "Calculate exact Stripe, PayPal, Fiverr (20%), Upwork (10%), and Wise gateway fees. Find net payout or exact reverse invoice amount to receive your target payout.",
+      "Calculate exact Stripe, PayPal, Fiverr (20%), Upwork (10%), and Wise fees. Find net payout or reverse invoice gross-up to receive your target payout.",
     guideTitle:
       "Master Payment Gateway Fees & Reverse Invoice Gross-Up Math",
     guideParagraphs: [
@@ -764,10 +762,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "compound-interest-calculator": {
-    seoTitle:
-      "Compound Interest & SIP Investment Calculator — Yearly Wealth Table",
+    seoTitle: "Compound Interest & Monthly SIP Calculator",
     seoDescription:
-      "Calculate compound interest, monthly SIP contributions, inflation-adjusted real returns, and year-by-year investment growth across USD, PKR, INR, GBP, and EUR.",
+      "Calculate compound interest, monthly SIP contributions, inflation-adjusted returns, and yearly investment growth in USD, PKR, INR, GBP, and EUR.",
     guideTitle:
       "How Compound Interest & Monthly SIP Contributions Multiply Wealth",
     guideParagraphs: [
@@ -808,8 +805,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "salary-roas-calculator": {
-    seoTitle:
-      "Salary Tax Calculator (Pakistan FBR / Global) & Ecommerce ROAS Break-Even",
+    seoTitle: "Salary Tax (FBR) & Ecommerce ROAS Calculator",
     seoDescription:
       "Calculate monthly and annual net take-home salary after Pakistan FBR salaried slabs or custom income tax, plus Ecommerce Break-Even ROAS and net ad profit.",
     guideTitle:
@@ -851,10 +847,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "pdf-merger-splitter": {
-    seoTitle:
-      "Merge PDF & Split PDF Online Free — 100% Private Browser PDF Combiner",
+    seoTitle: "Merge PDF & Split PDF Pages Online Free",
     seoDescription:
-      "Combine multiple PDF files in custom order or split, extract, and delete specific PDF pages 100% locally in your browser with zero file uploads or watermarks.",
+      "Combine multiple PDF files or split, extract, and delete specific PDF pages 100% locally in your browser with zero file uploads or watermarks.",
     guideTitle:
       "Combine, Extract & Remove PDF Pages Locally Without Uploading Confidential Files",
     guideParagraphs: [
@@ -888,10 +883,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "passport-photo-maker": {
-    seoTitle:
-      "Free Online Passport & Visa Photo Maker — 2x2 US, 35x45mm UK/PK & 4x6 Print Sheet",
+    seoTitle: "Free Passport & Visa Photo Maker (300 DPI)",
     seoDescription:
-      "Crop biometric passport, visa, and ID card photos (US 2×2 inch, UK/Schengen/Pakistan NADRA 35×45mm) at 300 DPI and generate printable 4×6 photo sheets free.",
+      "Crop biometric passport, visa, and ID photos (US 2×2 inch, UK/Schengen/Pakistan 35×45mm) at 300 DPI and export printable 4×6 photo sheets free.",
     guideTitle:
       "Create Biometric 300 DPI Passport & Visa Photos + 4×6 Printable Sheets at Home",
     guideParagraphs: [
@@ -925,8 +919,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "image-cropper-exif": {
-    seoTitle:
-      "Free Online Image Cropper & EXIF Metadata / GPS Location Remover",
+    seoTitle: "Free Image Cropper & EXIF Metadata Remover",
     seoDescription:
       "Crop images to 1:1, 16:9, 4:5, 9:16, or custom ratios, rotate/flip photos, and strip hidden EXIF camera & GPS location metadata locally in your browser.",
     guideTitle:
@@ -961,10 +954,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "favicon-generator": {
-    seoTitle:
-      "Free Favicon & PWA App Icon Generator — 16x16 to 512x512 PNG + HTML Tags",
+    seoTitle: "Free Favicon & PWA App Icon Generator",
     seoDescription:
-      "Generate crisp website favicons (16×16, 32×32, 48×48), Apple Touch Icons (180×180), and Android PWA icons (192×192, 512×512) from text/initials or logo upload.",
+      "Generate crisp website favicons (16×16, 32×32, 48×48), Apple Touch Icons (180×180), and Android PWA icons (192×192, 512×512) from initials or logo.",
     guideTitle:
       "Generate Every Favicon, Apple Touch Icon & Web Manifest Asset in Seconds",
     guideParagraphs: [
@@ -997,10 +989,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "seo-serp-preview": {
-    seoTitle:
-      "Google SERP Snippet Simulator & Open Graph Meta Tag Generator Online",
+    seoTitle: "Google SERP Simulator & Open Graph Generator",
     seoDescription:
-      "Preview how your webpage Title, URL, and Meta Description look on Google Desktop & Mobile Search plus X/WhatsApp/LinkedIn cards with live pixel-width meters.",
+      "Preview how your webpage Title, URL, and Meta Description look on Google Desktop & Mobile Search plus X/WhatsApp cards with pixel-width meters.",
     guideTitle:
       "Optimize Google Search CTR with Pixel-Accurate Title & Meta Previews",
     guideParagraphs: [
@@ -1034,8 +1025,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "json-to-csv": {
-    seoTitle:
-      "Free JSON to CSV (Excel) & CSV to JSON Converter Online — Nested Flattener",
+    seoTitle: "Free JSON to CSV (Excel) & CSV to JSON Tool",
     seoDescription:
       "Convert nested JSON arrays into Excel-ready RFC 4180 CSV spreadsheets or parse CSV back to formatted JSON locally in your browser with live table preview.",
     guideTitle:
@@ -1071,10 +1061,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "regex-tester": {
-    seoTitle:
-      "Free Online Regex Tester & Debugger — Live JavaScript Match & Group Inspector",
+    seoTitle: "Free Online Regex Tester & Match Debugger",
     seoDescription:
-      "Test and debug Regular Expressions (RegExp) in real time with inline match highlighting, capture group extraction, g/i/m/s flags, and 1-click validation presets.",
+      "Test and debug Regular Expressions (RegExp) live with inline match highlighting, capture group extraction, g/i/m/s flags, and 1-click presets.",
     guideTitle:
       "Build, Test & Debug Regular Expressions with Instant Capture Group Feedback",
     guideParagraphs: [
@@ -1108,10 +1097,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "typing-speed-test": {
-    seoTitle:
-      "Free Online Typing Speed Test (WPM & Accuracy) — Download Score Certificate",
+    seoTitle: "Free Online Typing Speed Test (WPM & Accuracy)",
     seoDescription:
-      "Test your typing speed in Words Per Minute (WPM), Characters Per Minute (CPM), and Accuracy % across 15s, 30s, and 60s modes with a downloadable PNG certificate.",
+      "Test your typing speed in Words Per Minute (WPM), CPM, and Accuracy % across 15s, 30s, and 60s modes with a downloadable HD PNG certificate.",
     guideTitle:
       "Measure Your True Net WPM, Accuracy & CPM with Instant Keystroke Feedback",
     guideParagraphs: [

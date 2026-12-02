@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -52,11 +52,8 @@ function SpotlightToolCard({
 
   if (compact) {
     return (
-      <div className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/40">
-        <Link
-          href={`/tools/${tool.slug}`}
-          className="flex min-w-0 flex-1 items-center gap-3"
-        >
+      <div className="group relative flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/40">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <div
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150 ${accent.iconBox} ${accent.iconBoxHover}`}
           >
@@ -65,7 +62,9 @@ function SpotlightToolCard({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h3 className="truncate font-display text-sm font-semibold text-slate-900 group-hover:text-blue-600 dark:text-slate-100 dark:group-hover:text-blue-400">
-                {tool.name}
+                <Link href={`/tools/${tool.slug}`} className="after:absolute after:inset-0">
+                  {tool.name}
+                </Link>
               </h3>
               {tool.isNew && (
                 <span className="rounded bg-blue-50 px-1.5 py-0.2 font-mono text-[9px] font-semibold text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
@@ -77,14 +76,14 @@ function SpotlightToolCard({
               {tool.description}
             </p>
           </div>
-        </Link>
+        </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => onTogglePin(tool.slug, tool.shortName)}
             title={isPinned ? "Unpin" : "Pin"}
-            className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${
+            className={`relative z-20 flex h-7 w-7 items-center justify-center rounded-md border transition ${
               isPinned
                 ? "border-blue-600 bg-blue-600 text-white"
                 : "border-transparent text-slate-400 hover:border-slate-200 hover:text-slate-700 dark:hover:border-slate-700 dark:hover:text-slate-200"
@@ -92,12 +91,12 @@ function SpotlightToolCard({
           >
             <Pin className="h-3.5 w-3.5" />
           </button>
-          <Link
-            href={`/tools/${tool.slug}`}
+          <span
+            aria-hidden="true"
             className="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400"
           >
             <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          </span>
         </div>
       </div>
     );
@@ -122,12 +121,11 @@ function SpotlightToolCard({
 
       <div className="relative z-10">
         <div className="flex items-center justify-between">
-          <Link
-            href={`/tools/${tool.slug}`}
+          <div
             className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 group-hover:scale-105 ${accent.iconBox} ${accent.iconBoxHover}`}
           >
             <ToolIcon name={tool.iconName} className="h-4 w-4" />
-          </Link>
+          </div>
 
           <div className="flex items-center gap-1.5">
             {tool.isNew && (
@@ -142,7 +140,7 @@ function SpotlightToolCard({
                 onTogglePin(tool.slug, tool.shortName);
               }}
               title={isPinned ? "Unpin tool" : "Pin to top"}
-              className={`flex h-7 w-7 items-center justify-center rounded-lg border transition ${
+              className={`relative z-20 flex h-7 w-7 items-center justify-center rounded-lg border transition ${
                 isPinned
                   ? "border-blue-600 bg-blue-600 text-white"
                   : "border-transparent text-slate-400 hover:border-slate-200 hover:text-slate-800 dark:hover:border-slate-700 dark:hover:text-slate-200"
@@ -153,31 +151,36 @@ function SpotlightToolCard({
           </div>
         </div>
 
-        <Link href={`/tools/${tool.slug}`} className="mt-4 block">
+        <div className="mt-4">
           <span
             className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${accent.label}`}
           >
             {tool.categoryLabel}
           </span>
           <h3 className="mt-1 font-display text-base font-semibold text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-100 dark:group-hover:text-blue-400">
-            {tool.name}
+            <Link
+              href={`/tools/${tool.slug}`}
+              className="after:absolute after:inset-0 after:z-10"
+            >
+              {tool.name}
+            </Link>
           </h3>
           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             {tool.description}
           </p>
-        </Link>
+        </div>
       </div>
 
-      <Link
-        href={`/tools/${tool.slug}`}
-        className="relative z-10 mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800/80 dark:text-slate-400"
+      <div
+        aria-hidden="true"
+        className="relative z-0 mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800/80 dark:text-slate-400"
       >
         <span className="font-mono text-[11px]">Instant • Local</span>
         <span className="inline-flex items-center gap-1 font-semibold text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5 dark:text-blue-400">
           Open{" "}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
-      </Link>
+      </div>
     </div>
   );
 }
@@ -189,32 +192,41 @@ function parseCategoryParam(raw: string | null): "all" | ToolCategory {
   return "all";
 }
 
+function UrlQuerySync({
+  onSync,
+}: {
+  onSync: (q: string | null, cat: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onSync(searchParams.get("q"), searchParams.get("cat"));
+  }, [searchParams, onSync]);
+  return null;
+}
+
 export function HomeExplorer() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState(() => searchParams.get("q") || "");
-  const [activeCat, setActiveCat] = useState<"all" | ToolCategory>(() =>
-    parseCategoryParam(searchParams.get("cat"))
-  );
+  const [query, setQuery] = useState("");
+  const [activeCat, setActiveCat] = useState<"all" | ToolCategory>("all");
   const [compactView, setCompactView] = useState(false);
   const { pinnedSlugs, togglePin, recentSlugs } = useAppPreferences();
 
-  useEffect(() => {
-    const qParam = searchParams.get("q");
+  const handleUrlSync = useCallback((qParam: string | null, catParam: string | null) => {
     if (qParam !== null) {
       setQuery(qParam);
     }
-    const catParam = searchParams.get("cat");
     setActiveCat(parseCategoryParam(catParam));
     if (catParam) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [searchParams]);
+  }, []);
 
   const handleSelectCategory = (nextCat: "all" | ToolCategory) => {
     setActiveCat(nextCat);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(
+      typeof window !== "undefined" ? window.location.search : ""
+    );
     if (nextCat === "all") {
       params.delete("cat");
     } else {
@@ -279,6 +291,9 @@ export function HomeExplorer() {
 
   return (
     <div>
+      <Suspense fallback={null}>
+        <UrlQuerySync onSync={handleUrlSync} />
+      </Suspense>
       {/* Executive Slate + Subtle Cobalt Dot-Matrix Hero */}
       <section className="bg-dot-matrix border-b border-slate-200/90 bg-white py-12 sm:py-16 dark:border-slate-800/80 dark:bg-[#0b0f19]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -289,7 +304,7 @@ export function HomeExplorer() {
                 {TOOLS.length} Browser-Native Utilities • 100% Local Privacy
               </div>
               <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-                Precision tools for everyday calculations, media &amp; code.
+                Free Online Tools for PDF, Calculators &amp; Code.
               </h1>
               <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
                 Fast, private utilities that execute directly inside your

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Data Protection, Cookies & Ad Disclosures",
-  description: `Official Privacy Policy for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}) covering 100% client-side file privacy, Google Analytics (GA4), Google AdSense cookies, GDPR, and CCPA rights.`,
+  title: "Privacy Policy — Local Data Protection",
+  description: `Official Privacy Policy for ${SITE_CONFIG.name} covering 100% client-side file privacy, Google Analytics (GA4), AdSense cookies, GDPR, and CCPA rights.`,
   alternates: {
     canonical: "/privacy-policy",
   },

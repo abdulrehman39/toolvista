@@ -298,10 +298,9 @@ export function ToolLayout({
           {relatedTools.map((rel) => {
             const relAccent = CATEGORY_ACCENTS[rel.category];
             return (
-              <Link
+              <div
                 key={rel.slug}
-                href={`/tools/${rel.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-blue-500/40"
+                className="group relative rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-blue-500/40"
               >
                 <div className="flex items-center justify-between">
                   <div
@@ -312,12 +311,17 @@ export function ToolLayout({
                   <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                 </div>
                 <h3 className="mt-3 font-display text-sm font-semibold text-slate-900 group-hover:text-blue-600 dark:text-slate-100 dark:group-hover:text-blue-400">
-                  {rel.shortName}
+                  <Link
+                    href={`/tools/${rel.slug}`}
+                    className="after:absolute after:inset-0"
+                  >
+                    {rel.name}
+                  </Link>
                 </h3>
                 <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
                   {rel.description}
                 </p>
-              </Link>
+              </div>
             );
           })}
         </div>

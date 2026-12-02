@@ -57,7 +57,7 @@ export interface ToolMeta {
 
 export const SITE_CONFIG = {
   name: "ToolVista",
-  tagline: "Free Online Tools, Calculators, PDF & Developer Utilities",
+  tagline: "33+ Free Online Tools, PDF & Calculators",
   domain: "https://toolvista.app",
   contactEmail: "support@toolvista.app",
 
