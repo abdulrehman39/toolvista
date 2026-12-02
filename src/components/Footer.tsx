@@ -1,10 +1,18 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { Terminal } from "lucide-react";
+import { Terminal, ChevronDown } from "lucide-react";
 import { CATEGORIES, SITE_CONFIG, TOOLS } from "@/config/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
+
+  const scrollTopSmooth = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800/90 dark:bg-[#090d16]">
@@ -34,6 +42,7 @@ export function Footer() {
                 <li key={c.id}>
                   <Link
                     href={`/?cat=${c.id}`}
+                    onClick={scrollTopSmooth}
                     className="transition hover:text-blue-600 dark:hover:text-blue-400"
                   >
                     {c.label}
@@ -66,7 +75,7 @@ export function Footer() {
                       href={`/tools/${slug}`}
                       className="transition hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      {t.name}
+                      {t.shortName}
                     </Link>
                   </li>
                 );
@@ -123,31 +132,26 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Crawl-Depth-1 Complete 33-Tool Internal Link Directory */}
-        <div className="mt-8 border-t border-slate-200/80 pt-6 dark:border-slate-800/80">
-          <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            Complete {SITE_CONFIG.name} Directory ({TOOLS.length} Free Online Tools)
-          </h3>
-          <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {TOOLS.map((tool, idx) => (
-              <React.Fragment key={tool.slug}>
-                <Link
-                  href={`/tools/${tool.slug}`}
-                  className="transition hover:text-blue-600 hover:underline dark:hover:text-blue-400"
-                >
-                  {tool.shortName}
-                </Link>
-                {idx < TOOLS.length - 1 && (
-                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
-                    •
-                  </span>
-                )}
-              </React.Fragment>
+        {/* Clean Collapsible SEO Index (Closed by default for minimal UI, 100% crawlable in HTML) */}
+        <details className="group mt-8 border-t border-slate-200/80 pt-5 dark:border-slate-800/80">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+            <span>Browse all {TOOLS.length} tools A–Z (Quick SEO Index)</span>
+            <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-500 sm:grid-cols-4 dark:text-slate-400">
+            {TOOLS.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/tools/${tool.slug}`}
+                className="truncate transition hover:text-blue-600 hover:underline dark:hover:text-blue-400"
+              >
+                {tool.shortName}
+              </Link>
             ))}
           </div>
-        </div>
+        </details>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-400 sm:flex-row dark:border-slate-800/80 dark:text-slate-500">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-5 text-xs text-slate-400 sm:flex-row dark:border-slate-800/80 dark:text-slate-500">
           <p>
             &copy; {year} {SITE_CONFIG.name} ({SITE_CONFIG.domain.replace("https://", "")}). All rights reserved.
           </p>

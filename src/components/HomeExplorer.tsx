@@ -182,12 +182,21 @@ function SpotlightToolCard({
   );
 }
 
+function parseCategoryParam(raw: string | null): "all" | ToolCategory {
+  if (raw && CATEGORIES.some((c) => c.id !== "all" && c.id === raw)) {
+    return raw as ToolCategory;
+  }
+  return "all";
+}
+
 export function HomeExplorer() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
-  const [activeCat, setActiveCat] = useState<"all" | ToolCategory>("all");
+  const [activeCat, setActiveCat] = useState<"all" | ToolCategory>(() =>
+    parseCategoryParam(searchParams.get("cat"))
+  );
   const [compactView, setCompactView] = useState(false);
   const { pinnedSlugs, togglePin, recentSlugs } = useAppPreferences();
 
@@ -196,7 +205,24 @@ export function HomeExplorer() {
     if (qParam !== null) {
       setQuery(qParam);
     }
+    const catParam = searchParams.get("cat");
+    setActiveCat(parseCategoryParam(catParam));
+    if (catParam) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, [searchParams]);
+
+  const handleSelectCategory = (nextCat: "all" | ToolCategory) => {
+    setActiveCat(nextCat);
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextCat === "all") {
+      params.delete("cat");
+    } else {
+      params.set("cat", nextCat);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `/?${qs}` : "/", { scroll: false });
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -342,7 +368,7 @@ export function HomeExplorer() {
                   <button
                     key={cat.id}
                     type="button"
-                    onClick={() => setActiveCat(cat.id)}
+                    onClick={() => handleSelectCategory(cat.id)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                       active
                         ? "bg-blue-600 text-white shadow-sm"
@@ -436,7 +462,7 @@ export function HomeExplorer() {
               type="button"
               onClick={() => {
                 setQuery("");
-                setActiveCat("all");
+                handleSelectCategory("all");
               }}
               className="mt-3 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
             >

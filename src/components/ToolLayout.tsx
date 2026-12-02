@@ -140,7 +140,12 @@ export function ToolLayout({
           Directory
         </Link>
         <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-        <span className={accent.label}>{tool.categoryLabel}</span>
+        <Link
+          href={`/?cat=${tool.category}`}
+          className={`transition hover:underline ${accent.label}`}
+        >
+          {tool.categoryLabel}
+        </Link>
         <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
         <span className="font-semibold text-slate-900 dark:text-slate-100">
           {tool.shortName}
