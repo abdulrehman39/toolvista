@@ -222,6 +222,7 @@ export const TOOLS: ToolMeta[] = [
       "age calculator",
       "date of birth calculator",
       "bmi calculator",
+      "bmi tester with age",
       "body mass index",
     ],
   },
@@ -259,6 +260,8 @@ export const TOOLS: ToolMeta[] = [
     iconName: "Files",
     keywords: [
       "merge pdf",
+      "pdf split and merge online",
+      "pdf merge and split online",
       "combine pdf online free",
       "split pdf pages",
       "delete pages from pdf",
@@ -312,6 +315,8 @@ export const TOOLS: ToolMeta[] = [
     iconName: "UserSquare2",
     keywords: [
       "passport photo maker",
+      "visa photo maker",
+      "biometric photo maker",
       "2x2 inch photo online",
       "35x45mm passport photo",
       "visa photo resizer",
@@ -332,6 +337,7 @@ export const TOOLS: ToolMeta[] = [
     keywords: [
       "image cropper online",
       "remove exif data",
+      "exif metadata stripping tool",
       "strip photo gps metadata",
       "16:9 aspect ratio cropper",
     ],
@@ -349,6 +355,7 @@ export const TOOLS: ToolMeta[] = [
     iconName: "QrCode",
     keywords: [
       "qr code generator",
+      "qr code png maker",
       "wifi qr code",
       "whatsapp qr generator",
       "svg qr code free",
@@ -382,6 +389,7 @@ export const TOOLS: ToolMeta[] = [
     iconName: "PlaySquare",
     keywords: [
       "youtube thumbnail downloader",
+      "yt thumbnail",
       "save yt thumbnail hd",
       "maxresdefault grabber",
     ],
@@ -595,6 +603,9 @@ export const TOOLS: ToolMeta[] = [
     iconName: "Regex",
     keywords: [
       "regex tester",
+      "online regex tester",
+      "regex checker",
+      "match regex online",
       "regular expression tester online",
       "javascript regex debugger",
       "email regex pattern",

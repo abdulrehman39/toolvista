@@ -98,9 +98,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "age-bmi-calculator": {
-    seoTitle: "Exact Age & Adult BMI Calculator Online",
+    seoTitle: "Free Age & BMI Calculator — Exact DOB to Days",
     seoDescription:
-      "Calculate exact chronological age from Date of Birth in years, months, days, and hours, plus check WHO Body Mass Index (BMI) in cm/kg or ft/lbs.",
+      "Instantly calculate exact age from date of birth in years, months & days, plus your WHO BMI score & healthy weight range. Free, fast & 100% private.",
     guideTitle: "Accurate Chronological Age & WHO Body Mass Index Screening",
     guideParagraphs: [
       "Government exam forms, passport and visa applications, school admissions, and retirement portals frequently ask for your exact chronological age in years, months, and days on a specific cutoff date. Counting manually across 28-, 29-, 30-, and 31-day months often introduces off-by-one errors.",
@@ -239,9 +239,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "qr-code-generator": {
-    seoTitle: "Free Custom QR Code Generator (PNG & SVG)",
+    seoTitle: "Free QR Code Generator — PNG, SVG, Wi-Fi & URL",
     seoDescription:
-      "Create permanent, non-expiring QR codes for URLs, Wi-Fi auto-connect, and WhatsApp links with custom brand colors. Download high-res PNG or vector SVG.",
+      "Create permanent QR codes that never expire for URLs, Wi-Fi & WhatsApp. Download crisp 600px PNG or vector SVG free—no sign-up, no tracking redirects.",
     guideTitle: "Generate Permanent Static QR Codes That Never Expire",
     guideParagraphs: [
       "Many commercial QR code websites secretly replace your link with a short tracking redirect URL that stops working once a trial ends—ruining printed menus, flyers, and product packaging. ToolVista generates 100% direct static ISO/IEC 18004 QR matrices that encode your exact destination directly into the pattern.",
@@ -301,9 +301,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "youtube-thumbnail-downloader": {
-    seoTitle: "Free YouTube Thumbnail Downloader (MaxRes HD)",
+    seoTitle: "YT Thumbnail Downloader — Save MaxRes HD Free",
     seoDescription:
-      "Preview and download full-HD 1280×720 MaxRes, SD, HQ, and MQ thumbnails from any YouTube video or Shorts URL instantly for free.",
+      "Paste any YouTube or Shorts URL to preview and download free 1280×720 MaxRes HD, SD & HQ YT thumbnails in one click. No watermark, no login required.",
     guideTitle: "Preview & Grab Official High-Resolution YouTube Video Thumbnails",
     guideParagraphs: [
       "Content creators, video editors, and bloggers often need to reference or archive the full-resolution cover image of a YouTube video or YouTube Short—whether recovering their own channel artwork or embedding clean video previews in documentation.",
@@ -847,9 +847,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "pdf-merger-splitter": {
-    seoTitle: "Merge PDF & Split PDF Pages Online Free",
+    seoTitle: "PDF Split & Merge Online Free — No Watermark",
     seoDescription:
-      "Combine multiple PDF files or split, extract, and delete specific PDF pages 100% locally in your browser with zero file uploads or watermarks.",
+      "Merge multiple PDFs or split, extract & delete specific PDF pages online free. No watermark, no file limits, 100% private right inside your browser.",
     guideTitle:
       "Combine, Extract & Remove PDF Pages Locally Without Uploading Confidential Files",
     guideParagraphs: [
@@ -883,9 +883,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "passport-photo-maker": {
-    seoTitle: "Free Passport & Visa Photo Maker (300 DPI)",
+    seoTitle: "Free Visa & Passport Photo Maker — 2x2 & 35x45",
     seoDescription:
-      "Crop biometric passport, visa, and ID photos (US 2×2 inch, UK/Schengen/Pakistan 35×45mm) at 300 DPI and export printable 4×6 photo sheets free.",
+      "Free biometric visa & passport photo tool: crop US 2×2 in, UK/Schengen/PK 35×45mm at 300 DPI & export printable 4×6 sheets. 100% private, zero uploads.",
     guideTitle:
       "Create Biometric 300 DPI Passport & Visa Photos + 4×6 Printable Sheets at Home",
     guideParagraphs: [
@@ -919,9 +919,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "image-cropper-exif": {
-    seoTitle: "Free Image Cropper & EXIF Metadata Remover",
+    seoTitle: "EXIF Metadata Remover & Free Image Cropper",
     seoDescription:
-      "Crop images to 1:1, 16:9, 4:5, 9:16, or custom ratios, rotate/flip photos, and strip hidden EXIF camera & GPS location metadata locally in your browser.",
+      "Strip hidden GPS location & camera EXIF metadata permanently, or crop photos to 1:1, 16:9, 4:5 & 9:16 ratios. 100% local in-browser, zero file uploads.",
     guideTitle:
       "Precision Social Aspect-Ratio Cropping & Zero-Leak EXIF GPS Scrubbing",
     guideParagraphs: [
@@ -1061,9 +1061,9 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   },
 
   "regex-tester": {
-    seoTitle: "Free Online Regex Tester & Match Debugger",
+    seoTitle: "Online Regex Tester & Checker — Live Matching",
     seoDescription:
-      "Test and debug Regular Expressions (RegExp) live with inline match highlighting, capture group extraction, g/i/m/s flags, and 1-click presets.",
+      "Test, match & check JavaScript regular expressions online with live highlighting, capture groups ($1, $2), g/i/m/s flags & 1-click validation presets.",
     guideTitle:
       "Build, Test & Debug Regular Expressions with Instant Capture Group Feedback",
     guideParagraphs: [
