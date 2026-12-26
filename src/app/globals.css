@@ -5,9 +5,15 @@
 @layer base {
   :root {
     color-scheme: light;
-    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --font-sans:
+      "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
+      sans-serif;
+    --font-display:
+      "Space Grotesk Variable", "Plus Jakarta Sans Variable", ui-sans-serif,
+      system-ui, sans-serif;
+    --font-mono:
+      "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas,
+      monospace;
   }
 
   .dark {
@@ -65,7 +71,10 @@
 
 /* Subtle architectural dot matrix for hero header */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(37, 99, 235, 0.1) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
 }
 
@@ -95,4 +104,83 @@
 /* Executive Royal Blue range slider */
 input[type="range"] {
   @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-blue-600 transition-all hover:bg-slate-300 dark:bg-slate-800 dark:accent-blue-500 dark:hover:bg-slate-700;
+}
+
+/* Add data-tool to the tool wrapper inside main, with its slug as value. */
+@media (max-width: 767px) {
+  :is(
+      [data-tool="color-converter-shades"],
+      [data-tool="uuid-hash-timestamp"],
+      [data-tool="favicon-generator"],
+      [data-tool="seo-serp-preview"],
+      [data-tool="css-shadow-glass"]
+    )
+    :is(.grid > *, .flex > *, input, textarea, pre, select) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-tool] pre {
+    overflow-x: auto;
+  }
+  [data-tool] code {
+    overflow-wrap: anywhere;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+.dark :focus-visible {
+  outline-color: #93c5fd;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Preserve readable secondary text on light surfaces. */
+html:not(.dark) :is(.text-slate-400, .text-zinc-400, .text-zinc-500):not(svg) {
+  color: #526175;
+}
+html:not(.dark) .text-emerald-600 {
+  color: #047857;
+}
+html:not(.dark) .text-amber-600 {
+  color: #a34b05;
+}
+html:not(.dark) .text-sky-600 {
+  color: #0369a1;
+}
+html:not(.dark) .text-rose-600 {
+  color: #be123c;
+}
+.bg-blue-600 .text-blue-100 {
+  color: #fff;
+}
+.bg-blue-600 :is(.opacity-70, .opacity-80) {
+  opacity: 1;
+}
+
+/* Let generated markup reflow at high zoom and on narrow phones. */
+:is([data-tool="favicon-generator"], [data-tool="seo-serp-preview"]) pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: none;
+}
+
+html:not(.dark) .bg-slate-950 .text-slate-400,
+html.dark
+  :is(
+    .text-slate-500,
+    .text-zinc-500,
+    .dark\:text-slate-500,
+    .dark\:text-zinc-500
+  ):not(svg) {
+  color: #a1afc2;
 }

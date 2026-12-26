@@ -13,9 +13,9 @@ export function ImageCompressorClient() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [imgObj, setImgObj] = useState<HTMLImageElement | null>(null);
-  const [format, setFormat] = useState<"image/webp" | "image/jpeg" | "image/png">(
-    "image/webp"
-  );
+  const [format, setFormat] = useState<
+    "image/webp" | "image/jpeg" | "image/png"
+  >("image/webp");
   const [quality, setQuality] = useState(78);
   const [maxWidth, setMaxWidth] = useState<number | "">("");
 
@@ -26,14 +26,30 @@ export function ImageCompressorClient() {
     h: 0,
   });
 
+  const [error, setError] = useState("");
+  const loadId = useRef(0);
+
   const handleFile = (file?: File) => {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file) return;
+    const id = ++loadId.current;
+    setImgObj(null);
+    setOutUrl("");
+    setError("");
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setError("Choose a PNG, JPEG or WebP image.");
+      return;
+    }
     setSourceFile(file);
     const url = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
-      setImgObj(image);
+      if (id === loadId.current) setImgObj(image);
       URL.revokeObjectURL(url);
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (id === loadId.current)
+        setError("This image could not be decoded. Try another file.");
     };
     image.src = url;
   };
@@ -41,11 +57,13 @@ export function ImageCompressorClient() {
   useEffect(() => {
     if (!imgObj || !sourceFile) return;
 
+    setOutUrl("");
+    setError("");
     let targetW = imgObj.naturalWidth;
     let targetH = imgObj.naturalHeight;
     const mw = Number(maxWidth);
-    if (mw > 50 && mw < targetW) {
-      targetH = Math.round((targetH * mw) / targetW);
+    if (mw >= 1 && mw < targetW) {
+      targetH = Math.max(1, Math.round((targetH * mw) / targetW));
       targetW = mw;
     }
 
@@ -53,7 +71,10 @@ export function ImageCompressorClient() {
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      setError("Could not process this image. Try a smaller file.");
+      return;
+    }
 
     if (format === "image/jpeg") {
       ctx.fillStyle = "#ffffff";
@@ -62,23 +83,28 @@ export function ImageCompressorClient() {
     ctx.drawImage(imgObj, 0, 0, targetW, targetH);
 
     let active = true;
+    let url = "";
     canvas.toBlob(
       (blob) => {
-        if (!active || !blob) return;
-        const nextUrl = URL.createObjectURL(blob);
-        setOutUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return nextUrl;
-        });
+        if (!active) return;
+        if (!blob || blob.type !== format) {
+          setError(
+            "Could not export this format. Try a smaller size or another format.",
+          );
+          return;
+        }
+        url = URL.createObjectURL(blob);
+        setOutUrl(url);
         setOutSize(blob.size);
         setOutDims({ w: targetW, h: targetH });
       },
       format,
-      quality / 100
+      quality / 100,
     );
 
     return () => {
       active = false;
+      if (url) URL.revokeObjectURL(url);
     };
   }, [imgObj, sourceFile, format, quality, maxWidth]);
 
@@ -96,6 +122,14 @@ export function ImageCompressorClient() {
   return (
     <div className="space-y-6">
       <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            fileInputRef.current?.click();
+          }
+        }}
         onClick={() => fileInputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -109,7 +143,11 @@ export function ImageCompressorClient() {
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
-          onChange={(e) => handleFile(e.target.files?.[0])}
+          onClick={(e) => e.stopPropagation()}
+          onChange={(e) => {
+            handleFile(e.target.files?.[0]);
+            e.target.value = "";
+          }}
         />
         <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
           <Upload className="h-4 w-4" />
@@ -122,23 +160,28 @@ export function ImageCompressorClient() {
         </p>
       </div>
 
+      {error && <p role="alert">{error}</p>}
       {sourceFile && imgObj && (
         <div className="grid gap-6 pt-2 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label
+                htmlFor="ImageCompressorClient0"
+                className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              >
                 Output Format
               </label>
               <select
+                id="ImageCompressorClient0"
                 value={format}
                 onChange={(e) =>
                   setFormat(
-                    e.target.value as "image/webp" | "image/jpeg" | "image/png"
+                    e.target.value as "image/webp" | "image/jpeg" | "image/png",
                   )
                 }
                 className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
               >
-                <option value="image/webp">WebP (Smallest file size)</option>
+                <option value="image/webp">WebP</option>
                 <option value="image/jpeg">JPEG</option>
                 <option value="image/png">PNG (Lossless)</option>
               </select>
@@ -155,6 +198,7 @@ export function ImageCompressorClient() {
                   </span>
                 </div>
                 <input
+                  aria-label="Compression quality"
                   type="range"
                   min={15}
                   max={98}
@@ -165,17 +209,28 @@ export function ImageCompressorClient() {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label
+                htmlFor="ImageCompressorClient1"
+                className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              >
                 Max Width (px, optional)
               </label>
               <input
+                id="ImageCompressorClient1"
                 type="number"
-                min={100}
+                min={1}
                 max={8000}
                 placeholder={`Original: ${imgObj.naturalWidth}px`}
                 value={maxWidth}
                 onChange={(e) =>
-                  setMaxWidth(e.target.value ? Number(e.target.value) : "")
+                  setMaxWidth(
+                    e.target.value
+                      ? Math.min(
+                          8000,
+                          Math.max(1, Math.round(Number(e.target.value))),
+                        )
+                      : "",
+                  )
                 }
                 className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-mono text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
               />
@@ -205,16 +260,28 @@ export function ImageCompressorClient() {
               </div>
             </div>
 
+            {outUrl && savedPct < 0 && (
+              <p role="status" className="text-xs">
+                This export is {Math.abs(savedPct).toFixed(1)}% larger. Keep the
+                original or try another format.
+              </p>
+            )}
             <div className="flex gap-2">
               <a
-                href={outUrl}
+                href={outUrl || undefined}
+                aria-disabled={!outUrl}
                 download={`${baseName}-optimized.${ext}`}
                 className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-medium text-white hover:bg-blue-700 transition hover:bg-zinc-800 "
               >
                 <Download className="h-3.5 w-3.5" />
-                Download {ext.toUpperCase()}
+                {outUrl
+                  ? "Download " + ext.toUpperCase()
+                  : error
+                    ? "Export unavailable"
+                    : "Processing…"}
               </a>
               <button
+                aria-label="Choose another image"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="flex items-center justify-center rounded-lg border border-zinc-200 px-3 py-2.5 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"

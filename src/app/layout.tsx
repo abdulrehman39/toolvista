@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { SITE_CONFIG } from "@/config/site";
 import { Providers } from "@/components/Providers";
@@ -91,78 +94,22 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { enableLiveAds, publisherId } = SITE_CONFIG.adsense;
-  const { gtmId, gaMeasurementId } = SITE_CONFIG.analytics;
+  const { publisherId } = SITE_CONFIG.adsense;
+
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js) — Raw <head> script so Google Tag Scanner & GA4 detect immediately */}
-        {gaMeasurementId && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaMeasurementId}');`,
-              }}
-            />
-          </>
-        )}
-
-        {/* Google Tag Manager (GTM) */}
-        {gtmId && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${gtmId}');`,
-            }}
-          />
-        )}
-
-        {/* Google AdSense Head Script (activates once Publisher ID is set) */}
-        {enableLiveAds && !publisherId.includes("00000000") && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
-            crossOrigin="anonymous"
-          />
-        )}
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        {publisherId && <meta name="google-adsense-account" content={publisherId} />}
+        {SITE_CONFIG.adsense.enableLiveAds && <script async crossOrigin="anonymous" src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`} />}
       </head>
       <body className="min-h-screen flex flex-col font-sans">
-        {gtmId && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        )}
+
         <Providers>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[110] focus:bg-white focus:p-3 focus:text-black">Skip to content</a>
           <Navbar />
           <CommandPalette />
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
           <CookieBanner />
         </Providers>

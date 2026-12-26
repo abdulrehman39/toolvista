@@ -16,7 +16,7 @@ export function ImageToPdfClient() {
   const [items, setItems] = useState<ImageItem[]>([]);
   const [pageSize, setPageSize] = useState<"a4" | "letter" | "fit">("a4");
   const [orientation, setOrientation] = useState<"portrait" | "landscape">(
-    "portrait"
+    "portrait",
   );
   const [marginMm, setMarginMm] = useState(10);
   const [generating, setGenerating] = useState(false);
@@ -71,7 +71,8 @@ export function ImageToPdfClient() {
       const doc =
         pageSize === "fit"
           ? new jsPDF({
-              orientation: first.width > first.height ? "landscape" : "portrait",
+              orientation:
+                first.width > first.height ? "landscape" : "portrait",
               unit: "px",
               format: [first.width, first.height],
             })
@@ -103,7 +104,7 @@ export function ImageToPdfClient() {
           if (pageSize === "fit") {
             doc.addPage(
               [item.width, item.height],
-              item.width > item.height ? "landscape" : "portrait"
+              item.width > item.height ? "landscape" : "portrait",
             );
           } else {
             doc.addPage(pageSize, orientation);
@@ -135,6 +136,14 @@ export function ImageToPdfClient() {
   return (
     <div className="space-y-6">
       <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -149,6 +158,7 @@ export function ImageToPdfClient() {
           multiple
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => addFiles(e.target.files)}
         />
         <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
@@ -166,10 +176,14 @@ export function ImageToPdfClient() {
         <div className="space-y-5">
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-500">
+              <label
+                htmlFor="ImageToPdfClient0"
+                className="mb-1 block text-xs font-medium text-zinc-500"
+              >
                 Page Size
               </label>
               <select
+                id="ImageToPdfClient0"
                 value={pageSize}
                 onChange={(e) =>
                   setPageSize(e.target.value as "a4" | "letter" | "fit")
@@ -185,15 +199,17 @@ export function ImageToPdfClient() {
             {pageSize !== "fit" && (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-zinc-500">
+                  <label
+                    htmlFor="ImageToPdfClient1"
+                    className="mb-1 block text-xs font-medium text-zinc-500"
+                  >
                     Orientation
                   </label>
                   <select
+                    id="ImageToPdfClient1"
                     value={orientation}
                     onChange={(e) =>
-                      setOrientation(
-                        e.target.value as "portrait" | "landscape"
-                      )
+                      setOrientation(e.target.value as "portrait" | "landscape")
                     }
                     className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
                   >
@@ -203,10 +219,14 @@ export function ImageToPdfClient() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-zinc-500">
+                  <label
+                    htmlFor="ImageToPdfClient2"
+                    className="mb-1 block text-xs font-medium text-zinc-500"
+                  >
                     Margin
                   </label>
                   <select
+                    id="ImageToPdfClient2"
                     value={marginMm}
                     onChange={(e) => setMarginMm(Number(e.target.value))}
                     className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
@@ -244,6 +264,7 @@ export function ImageToPdfClient() {
                   <div className="flex shrink-0 items-center gap-0.5">
                     <button
                       type="button"
+                      aria-label={`Move file ${idx + 1} up`}
                       onClick={() => moveItem(idx, -1)}
                       disabled={idx === 0}
                       className="rounded p-1 text-zinc-500 hover:bg-zinc-200 disabled:opacity-30 dark:hover:bg-zinc-800"
@@ -252,6 +273,7 @@ export function ImageToPdfClient() {
                     </button>
                     <button
                       type="button"
+                      aria-label={`Move file ${idx + 1} down`}
                       onClick={() => moveItem(idx, 1)}
                       disabled={idx === items.length - 1}
                       className="rounded p-1 text-zinc-500 hover:bg-zinc-200 disabled:opacity-30 dark:hover:bg-zinc-800"
@@ -260,6 +282,7 @@ export function ImageToPdfClient() {
                     </button>
                     <button
                       type="button"
+                      aria-label={`Remove file ${idx + 1}`}
                       onClick={() => removeItem(item.id)}
                       className="rounded p-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
                     >

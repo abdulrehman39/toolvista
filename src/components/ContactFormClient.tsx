@@ -67,7 +67,7 @@ export function ContactFormClient() {
             <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
               Your Name
             </label>
-            <input
+            <input aria-label="Your name"
               type="text"
               required
               value={name}
@@ -80,7 +80,7 @@ export function ContactFormClient() {
             <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
               Your Email
             </label>
-            <input
+            <input aria-label="Your email"
               type="email"
               required
               value={email}
@@ -95,7 +95,7 @@ export function ContactFormClient() {
           <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
             Subject Category
           </label>
-          <select
+          <select aria-label="Subject category"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -111,7 +111,7 @@ export function ContactFormClient() {
           <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
             Message
           </label>
-          <textarea
+          <textarea aria-label="Message"
             rows={5}
             required
             value={message}

@@ -86,7 +86,7 @@ export function UuidHashTimestampClient() {
 
   return (
     <div className="space-y-5">
-      <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="inline-flex flex-wrap rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-800 dark:bg-zinc-950">
         {[
           { id: "uuid", label: "UUID v4 Generator" },
           { id: "hash", label: "SHA-256 / 512 Hash" },
@@ -113,7 +113,7 @@ export function UuidHashTimestampClient() {
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs text-zinc-500">Quantity:</span>
-                <input
+                <input aria-label="UUID quantity"
                   type="number"
                   min={1}
                   max={50}
@@ -170,13 +170,13 @@ export function UuidHashTimestampClient() {
             </div>
           </div>
 
-          <div className="grid gap-1.5">
+          <div className="grid grid-cols-1 gap-1.5">
             {uuids.map((id, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => copyText(`u-${i}`, id)}
-                className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/70 px-3.5 py-2 font-mono text-xs text-zinc-900 transition hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                className="flex min-w-0 break-all items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/70 px-3.5 py-2 font-mono text-xs text-zinc-900 transition hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
               >
                 <span className="truncate">{id}</span>
                 <span className="font-sans text-[11px] text-zinc-400">
@@ -191,10 +191,10 @@ export function UuidHashTimestampClient() {
       {tab === "hash" && (
         <div className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+            <label htmlFor="UuidHashTimestampClient0" className="mb-1.5 block text-xs font-medium text-zinc-500">
               Input String (Hashed locally via Web Crypto)
             </label>
-            <textarea
+            <textarea id="UuidHashTimestampClient0"
               rows={3}
               value={hashInput}
               onChange={(e) => setHashInput(e.target.value)}
@@ -233,10 +233,10 @@ export function UuidHashTimestampClient() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-end gap-3">
             <div className="flex-1 min-w-[220px]">
-              <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+              <label htmlFor="UuidHashTimestampClient1" className="mb-1.5 block text-xs font-medium text-zinc-500">
                 Unix Timestamp (Seconds or Milliseconds)
               </label>
-              <input
+              <input id="UuidHashTimestampClient1"
                 type="text"
                 value={epochInput}
                 onChange={(e) => setEpochInput(e.target.value)}

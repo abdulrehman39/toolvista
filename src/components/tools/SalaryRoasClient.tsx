@@ -94,10 +94,10 @@ export function SalaryRoasClient() {
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="SalaryRoasClient0" className="mb-1 block text-xs font-medium text-slate-500">
                 Pay Amount ($)
               </label>
-              <input
+              <input id="SalaryRoasClient0"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -108,10 +108,10 @@ export function SalaryRoasClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="SalaryRoasClient1" className="mb-1 block text-xs font-medium text-slate-500">
                 Pay Frequency
               </label>
-              <select
+              <select id="SalaryRoasClient1"
                 value={payBasis}
                 onChange={(e) =>
                   setPayBasis(e.target.value as "hourly" | "monthly" | "annual")
@@ -124,10 +124,10 @@ export function SalaryRoasClient() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="SalaryRoasClient2" className="mb-1 block text-xs font-medium text-slate-500">
                 Hours / Week
               </label>
-              <input
+              <input id="SalaryRoasClient2"
                 type="number"
                 min={1}
                 max={100}
@@ -137,10 +137,10 @@ export function SalaryRoasClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="SalaryRoasClient3" className="mb-1 block text-xs font-medium text-slate-500">
                 Weeks / Year
               </label>
-              <input
+              <input id="SalaryRoasClient3"
                 type="number"
                 min={1}
                 max={52}
@@ -176,10 +176,10 @@ export function SalaryRoasClient() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="SalaryRoasClient4" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Total Ad Spend ($)
               </label>
-              <input
+              <input id="SalaryRoasClient4"
                 type="number"
                 min={0}
                 step="any"
@@ -189,10 +189,10 @@ export function SalaryRoasClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="SalaryRoasClient5" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Ad-Attributed Revenue ($)
               </label>
-              <input
+              <input id="SalaryRoasClient5"
                 type="number"
                 min={0}
                 step="any"
@@ -202,10 +202,10 @@ export function SalaryRoasClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="SalaryRoasClient6" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Product COGS + Fulfillment Cost (% of Selling Price)
               </label>
-              <input
+              <input id="SalaryRoasClient6"
                 type="number"
                 min={0}
                 max={99}

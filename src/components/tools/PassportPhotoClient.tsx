@@ -4,10 +4,25 @@ import React, { useEffect, useRef, useState } from "react";
 import { Upload, Download, Grid } from "lucide-react";
 
 const SPECS = [
-  { id: "us", label: "US / India Passport (2 × 2 inch — 600×600 px)", w: 600, h: 600 },
-  { id: "uk_pk", label: "UK / Schengen / Pakistan (35 × 45 mm — 413×531 px)", w: 413, h: 531 },
+  {
+    id: "us",
+    label: "US / India Passport (2 × 2 inch — 600×600 px)",
+    w: 600,
+    h: 600,
+  },
+  {
+    id: "uk_pk",
+    label: "UK / Schengen / Pakistan (35 × 45 mm — 413×531 px)",
+    w: 413,
+    h: 531,
+  },
   { id: "cn", label: "China Visa (33 × 48 mm — 390×567 px)", w: 390, h: 567 },
-  { id: "id30", label: "Standard ID Card (30 × 40 mm — 354×472 px)", w: 354, h: 472 },
+  {
+    id: "id30",
+    label: "Standard ID Card (30 × 40 mm — 354×472 px)",
+    w: 354,
+    h: 472,
+  },
 ];
 
 export function PassportPhotoClient() {
@@ -47,7 +62,7 @@ export function PassportPhotoClient() {
 
     const baseScale = Math.max(
       spec.w / imgObj.naturalWidth,
-      spec.h / imgObj.naturalHeight
+      spec.h / imgObj.naturalHeight,
     );
     const finalScale = baseScale * (zoom / 100);
     const drawW = imgObj.naturalWidth * finalScale;
@@ -77,7 +92,7 @@ export function PassportPhotoClient() {
         spec.h * 0.32,
         0,
         0,
-        Math.PI * 2
+        Math.PI * 2,
       );
       ctx.stroke();
       // Eye line
@@ -141,6 +156,14 @@ export function PassportPhotoClient() {
   return (
     <div className="space-y-6">
       <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -154,6 +177,7 @@ export function PassportPhotoClient() {
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => loadPhoto(e.target.files?.[0])}
         />
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
@@ -171,10 +195,14 @@ export function PassportPhotoClient() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-500">
+              <label
+                htmlFor="PassportPhotoClient0"
+                className="mb-1.5 block text-xs font-medium text-slate-500"
+              >
                 Country / Official Size Standard
               </label>
               <select
+                id="PassportPhotoClient0"
                 value={specId}
                 onChange={(e) => setSpecId(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -188,9 +216,30 @@ export function PassportPhotoClient() {
             </div>
 
             {[
-              { label: "Zoom", val: zoom, set: setZoom, min: 100, max: 260, unit: "%" },
-              { label: "Horizontal Pan (Left / Right)", val: panX, set: setPanX, min: -100, max: 100, unit: "" },
-              { label: "Vertical Pan (Up / Down)", val: panY, set: setPanY, min: -100, max: 100, unit: "" },
+              {
+                label: "Zoom",
+                val: zoom,
+                set: setZoom,
+                min: 100,
+                max: 260,
+                unit: "%",
+              },
+              {
+                label: "Horizontal Pan (Left / Right)",
+                val: panX,
+                set: setPanX,
+                min: -100,
+                max: 100,
+                unit: "",
+              },
+              {
+                label: "Vertical Pan (Up / Down)",
+                val: panY,
+                set: setPanY,
+                min: -100,
+                max: 100,
+                unit: "",
+              },
             ].map((ctrl) => (
               <div
                 key={ctrl.label}
@@ -206,6 +255,7 @@ export function PassportPhotoClient() {
                   </span>
                 </div>
                 <input
+                  aria-label={ctrl.label}
                   type="range"
                   min={ctrl.min}
                   max={ctrl.max}

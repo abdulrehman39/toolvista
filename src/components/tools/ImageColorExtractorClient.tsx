@@ -6,7 +6,10 @@ import { Upload, Check } from "lucide-react";
 function rgbToHex(r: number, g: number, b: number) {
   return (
     "#" +
-    [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase()
+    [r, g, b]
+      .map((x) => x.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase()
   );
 }
 
@@ -40,7 +43,10 @@ export function ImageColorExtractorClient() {
 
       // Quantize dominant buckets (24-step RGB grid)
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      const buckets: Record<string, { count: number; r: number; g: number; b: number }> = {};
+      const buckets: Record<
+        string,
+        { count: number; r: number; g: number; b: number }
+      > = {};
       const stride = Math.max(4, Math.floor(data.length / 4 / 4000) * 4);
 
       for (let i = 0; i < data.length; i += stride) {
@@ -82,11 +88,9 @@ export function ImageColorExtractorClient() {
     const canvas = canvasRef.current;
     if (!canvas || !hasImage) return;
     const rect = canvas.getBoundingClientRect();
-    const x = Math.floor(
-      ((e.clientX - rect.left) / rect.width) * canvas.width
-    );
+    const x = Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width);
     const y = Math.floor(
-      ((e.clientY - rect.top) / rect.height) * canvas.height
+      ((e.clientY - rect.top) / rect.height) * canvas.height,
     );
     const pixel = canvas.getContext("2d")!.getImageData(x, y, 1, 1).data;
     const hex = rgbToHex(pixel[0], pixel[1], pixel[2]);
@@ -102,6 +106,14 @@ export function ImageColorExtractorClient() {
   return (
     <div className="space-y-6">
       <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -115,6 +127,7 @@ export function ImageColorExtractorClient() {
           type="file"
           accept="image/*"
           className="hidden"
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => loadFile(e.target.files?.[0])}
         />
         <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">

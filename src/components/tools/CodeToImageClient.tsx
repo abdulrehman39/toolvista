@@ -23,7 +23,7 @@ const THEMES = {
     cardBg: "#09090b",
     border: "#27272a",
     text: "#f4f4f5",
-    muted: "#71717a",
+    muted: "#a1a1aa",
   },
   slate: {
     label: "Graphite",
@@ -68,7 +68,7 @@ export function CodeToImageClient() {
 
     const maxLineW = Math.max(
       280,
-      ...lines.map((l) => mCtx.measureText(l || " ").width)
+      ...lines.map((l) => mCtx.measureText(l || " ").width),
     );
     const gutterW = showLines ? 34 : 0;
     const cardW = Math.ceil(maxLineW + gutterW + codePadX * 2);
@@ -148,10 +148,14 @@ export function CodeToImageClient() {
       {/* Toolbar */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div>
-          <label className="mb-1 block text-xs font-medium text-zinc-500">
+          <label
+            htmlFor="CodeToImageClient0"
+            className="mb-1 block text-xs font-medium text-zinc-500"
+          >
             Theme
           </label>
           <select
+            id="CodeToImageClient0"
             value={themeKey}
             onChange={(e) => setThemeKey(e.target.value as keyof typeof THEMES)}
             className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
@@ -165,10 +169,14 @@ export function CodeToImageClient() {
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-zinc-500">
+          <label
+            htmlFor="CodeToImageClient1"
+            className="mb-1 block text-xs font-medium text-zinc-500"
+          >
             File Tab Title
           </label>
           <input
+            id="CodeToImageClient1"
             type="text"
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
@@ -178,10 +186,14 @@ export function CodeToImageClient() {
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-zinc-500">
+          <label
+            htmlFor="CodeToImageClient2"
+            className="mb-1 block text-xs font-medium text-zinc-500"
+          >
             Padding
           </label>
           <select
+            id="CodeToImageClient2"
             value={padding}
             onChange={(e) => setPadding(Number(e.target.value) as 32 | 48 | 64)}
             className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
@@ -227,7 +239,10 @@ export function CodeToImageClient() {
 
       {/* Live Preview Canvas Frame */}
       <div
-        style={{ backgroundColor: theme.outerBg, padding: `${padding / 1.5}px` }}
+        style={{
+          backgroundColor: theme.outerBg,
+          padding: `${padding / 1.5}px`,
+        }}
         className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800"
       >
         <div
@@ -290,10 +305,14 @@ export function CodeToImageClient() {
 
       {/* Source Editor */}
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+        <label
+          htmlFor="CodeToImageClient3"
+          className="mb-1.5 block text-xs font-medium text-zinc-500"
+        >
           Edit Snippet Source Code
         </label>
         <textarea
+          id="CodeToImageClient3"
           rows={8}
           spellCheck={false}
           value={code}

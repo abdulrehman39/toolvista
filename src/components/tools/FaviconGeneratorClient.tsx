@@ -58,7 +58,7 @@ export function FaviconGeneratorClient() {
       ctx.drawImage(logoImg, (px - dw) / 2, (px - dh) / 2, dw, dh);
     } else {
       const fSize = Math.round(px * (fontScale / 100));
-      ctx.font = `700 ${fSize}px "Space Grotesk", system-ui, sans-serif`;
+      ctx.font = `700 ${fSize}px "Space Grotesk Variable", system-ui, sans-serif`;
       ctx.fillStyle = fgColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -84,10 +84,10 @@ export function FaviconGeneratorClient() {
       <div className="space-y-4 lg:col-span-6">
         <div className="flex items-end gap-3">
           <div className="flex-1">
-            <label className="mb-1 block text-xs font-medium text-slate-500">
+            <label htmlFor="FaviconGeneratorClient0" className="mb-1 block text-xs font-medium text-slate-500">
               Icon Initials / Symbol (1–3 chars)
             </label>
-            <input
+            <input id="FaviconGeneratorClient0"
               type="text"
               maxLength={3}
               value={text}
@@ -118,10 +118,10 @@ export function FaviconGeneratorClient() {
 
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">
+            <label htmlFor="FaviconGeneratorClient1" className="mb-1 block text-xs font-medium text-slate-500">
               Background
             </label>
-            <input
+            <input id="FaviconGeneratorClient1"
               type="color"
               value={bgColor}
               onChange={(e) => setBgColor(e.target.value)}
@@ -129,10 +129,10 @@ export function FaviconGeneratorClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">
+            <label htmlFor="FaviconGeneratorClient2" className="mb-1 block text-xs font-medium text-slate-500">
               Text Color
             </label>
-            <input
+            <input id="FaviconGeneratorClient2"
               type="color"
               value={fgColor}
               onChange={(e) => setFgColor(e.target.value)}
@@ -140,10 +140,10 @@ export function FaviconGeneratorClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">
+            <label htmlFor="FaviconGeneratorClient3" className="mb-1 block text-xs font-medium text-slate-500">
               Shape
             </label>
-            <select
+            <select id="FaviconGeneratorClient3"
               value={shape}
               onChange={(e) =>
                 setShape(e.target.value as "rounded" | "circle" | "square")
@@ -165,7 +165,7 @@ export function FaviconGeneratorClient() {
               </span>
               <span className="font-mono">{fontScale}%</span>
             </div>
-            <input
+            <input aria-label="Text size"
               type="range"
               min={30}
               max={75}

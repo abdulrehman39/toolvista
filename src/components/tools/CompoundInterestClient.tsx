@@ -65,10 +65,10 @@ export function CompoundInterestClient() {
         <div className="space-y-4 lg:col-span-6">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="CompoundInterestClient0" className="mb-1 block text-xs font-medium text-slate-500">
                 Currency
               </label>
-              <select
+              <select id="CompoundInterestClient0"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -81,10 +81,10 @@ export function CompoundInterestClient() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label htmlFor="CompoundInterestClient1" className="mb-1 block text-xs font-medium text-slate-500">
                 Compounding
               </label>
-              <select
+              <select id="CompoundInterestClient1"
                 value={compoundFreq}
                 onChange={(e) =>
                   setCompoundFreq(Number(e.target.value) as 12 | 4 | 1)
@@ -100,10 +100,10 @@ export function CompoundInterestClient() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="CompoundInterestClient2" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Initial Deposit
               </label>
-              <input
+              <input id="CompoundInterestClient2"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -113,10 +113,10 @@ export function CompoundInterestClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="CompoundInterestClient3" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Monthly SIP / Deposit
               </label>
-              <input
+              <input id="CompoundInterestClient3"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -129,10 +129,10 @@ export function CompoundInterestClient() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="CompoundInterestClient4" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Expected Annual Return (%)
               </label>
-              <input
+              <input id="CompoundInterestClient4"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -144,10 +144,10 @@ export function CompoundInterestClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+              <label htmlFor="CompoundInterestClient5" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Investment Horizon (Years)
               </label>
-              <input
+              <input id="CompoundInterestClient5"
                 type="number"
                 inputMode="numeric"
                 min={1}

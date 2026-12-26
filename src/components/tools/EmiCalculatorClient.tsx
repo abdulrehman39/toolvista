@@ -3,18 +3,54 @@
 import React, { useMemo, useState } from "react";
 
 const CURRENCIES = [
-  { symbol: "Rs ", label: "PKR (Rs)", maxSlider: 20000000, step: 25000, defaultLoan: 500000 },
-  { symbol: "₹", label: "INR (₹)", maxSlider: 10000000, step: 25000, defaultLoan: 500000 },
-  { symbol: "$", label: "USD ($)", maxSlider: 500000, step: 1000, defaultLoan: 25000 },
-  { symbol: "£", label: "GBP (£)", maxSlider: 500000, step: 1000, defaultLoan: 25000 },
-  { symbol: "€", label: "EUR (€)", maxSlider: 500000, step: 1000, defaultLoan: 25000 },
-  { symbol: "AED ", label: "AED", maxSlider: 2000000, step: 5000, defaultLoan: 100000 },
+  {
+    symbol: "Rs ",
+    label: "PKR (Rs)",
+    maxSlider: 20000000,
+    step: 25000,
+    defaultLoan: 500000,
+  },
+  {
+    symbol: "₹",
+    label: "INR (₹)",
+    maxSlider: 10000000,
+    step: 25000,
+    defaultLoan: 500000,
+  },
+  {
+    symbol: "$",
+    label: "USD ($)",
+    maxSlider: 500000,
+    step: 1000,
+    defaultLoan: 25000,
+  },
+  {
+    symbol: "£",
+    label: "GBP (£)",
+    maxSlider: 500000,
+    step: 1000,
+    defaultLoan: 25000,
+  },
+  {
+    symbol: "€",
+    label: "EUR (€)",
+    maxSlider: 500000,
+    step: 1000,
+    defaultLoan: 25000,
+  },
+  {
+    symbol: "AED ",
+    label: "AED",
+    maxSlider: 2000000,
+    step: 5000,
+    defaultLoan: 100000,
+  },
 ];
 
 export function EmiCalculatorClient() {
   const [currency, setCurrency] = useState("Rs ");
   const [interestType, setInterestType] = useState<"reducing" | "flat">(
-    "reducing"
+    "reducing",
   );
   const [principalInput, setPrincipalInput] = useState("500000");
   const [rateInput, setRateInput] = useState("14.5");
@@ -26,7 +62,11 @@ export function EmiCalculatorClient() {
 
   const principal = Math.max(0, Number(principalInput) || 0);
   const annualRate = Math.max(0, Number(rateInput) || 0);
-  const tenureValue = Math.max(1, Number(tenureInput) || 1);
+  const maxTenure = tenureUnit === "years" ? 40 : 480;
+  const tenureValue = Math.min(
+    maxTenure,
+    Math.max(1, Number(tenureInput) || 1),
+  );
 
   const stats = useMemo(() => {
     const P = principal;
@@ -94,8 +134,8 @@ export function EmiCalculatorClient() {
         totalPayment = P;
         totalInterest = 0;
       } else {
-        const factor = Math.pow(1 + r, months);
-        emi = (P * r * factor) / (factor - 1);
+        // Stable for small positive interest rates.
+        emi = (P * r) / -Math.expm1(-months * Math.log1p(r));
         totalPayment = emi * months;
         totalInterest = Math.max(0, totalPayment - P);
       }
@@ -235,6 +275,7 @@ export function EmiCalculatorClient() {
               </div>
             </div>
             <input
+              aria-label="Loan amount"
               type="range"
               min={activeCurrency.step}
               max={activeCurrency.maxSlider}
@@ -293,16 +334,19 @@ export function EmiCalculatorClient() {
                   max={100}
                   step="any"
                   value={rateInput}
-                  onChange={(e) => setRateInput(e.target.value)}
+                  onChange={(e) =>
+                    setRateInput(+e.target.value > 100 ? "100" : e.target.value)
+                  }
                   className="w-16 bg-transparent text-right font-mono text-sm font-semibold tabular-nums text-zinc-900 outline-none dark:text-zinc-100"
                 />
                 <span className="text-xs text-zinc-400">%</span>
               </div>
             </div>
             <input
+              aria-label="Interest rate"
               type="range"
               min={0}
-              max={35}
+              max={100}
               step={0.25}
               value={Math.min(35, Math.max(0, annualRate))}
               onChange={(e) => setRateInput(e.target.value)}
@@ -326,7 +370,13 @@ export function EmiCalculatorClient() {
                   min={1}
                   max={tenureUnit === "years" ? 40 : 480}
                   value={tenureInput}
-                  onChange={(e) => setTenureInput(e.target.value)}
+                  onChange={(e) =>
+                    setTenureInput(
+                      +e.target.value > maxTenure
+                        ? String(maxTenure)
+                        : e.target.value,
+                    )
+                  }
                   className="w-16 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-center font-mono text-sm font-semibold tabular-nums text-zinc-900 outline-none focus:border-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-400"
                 />
                 <div className="inline-flex rounded-lg border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
@@ -335,7 +385,7 @@ export function EmiCalculatorClient() {
                     onClick={() => {
                       if (tenureUnit === "months") {
                         setTenureInput(
-                          String(Math.max(1, Math.round(tenureValue / 12)))
+                          String(Math.max(1, Math.round(tenureValue / 12))),
                         );
                         setTenureUnit("years");
                       }
@@ -368,11 +418,12 @@ export function EmiCalculatorClient() {
               </div>
             </div>
             <input
+              aria-label="Loan tenure"
               type="range"
               min={1}
-              max={tenureUnit === "years" ? 30 : 360}
+              max={maxTenure}
               step={1}
-              value={Math.min(tenureUnit === "years" ? 30 : 360, tenureValue)}
+              value={Math.min(maxTenure, tenureValue)}
               onChange={(e) => setTenureInput(e.target.value)}
             />
           </div>

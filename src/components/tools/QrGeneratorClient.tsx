@@ -98,10 +98,10 @@ export function QrGeneratorClient() {
 
         {mode === "url" && (
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label htmlFor="QrGeneratorClient0" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
               Destination URL or Text
             </label>
-            <textarea
+            <textarea id="QrGeneratorClient0"
               rows={3}
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -114,10 +114,10 @@ export function QrGeneratorClient() {
         {mode === "wifi" && (
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="QrGeneratorClient1" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Network Name (SSID)
               </label>
-              <input
+              <input id="QrGeneratorClient1"
                 type="text"
                 value={ssid}
                 onChange={(e) => setSsid(e.target.value)}
@@ -126,10 +126,10 @@ export function QrGeneratorClient() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="QrGeneratorClient2" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Password
                 </label>
-                <input
+                <input id="QrGeneratorClient2"
                   type="text"
                   value={wifiPass}
                   onChange={(e) => setWifiPass(e.target.value)}
@@ -137,10 +137,10 @@ export function QrGeneratorClient() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="QrGeneratorClient3" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Encryption
                 </label>
-                <select
+                <select id="QrGeneratorClient3"
                   value={wifiEnc}
                   onChange={(e) =>
                     setWifiEnc(e.target.value as "WPA" | "WEP" | "nopass")
@@ -159,10 +159,10 @@ export function QrGeneratorClient() {
         {mode === "whatsapp" && (
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="QrGeneratorClient4" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Phone Number (Country code, digits only)
               </label>
-              <input
+              <input id="QrGeneratorClient4"
                 type="text"
                 value={waPhone}
                 onChange={(e) => setWaPhone(e.target.value)}
@@ -171,10 +171,10 @@ export function QrGeneratorClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="QrGeneratorClient5" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Pre-filled Message
               </label>
-              <input
+              <input id="QrGeneratorClient5"
                 type="text"
                 value={waMsg}
                 onChange={(e) => setWaMsg(e.target.value)}
@@ -186,10 +186,10 @@ export function QrGeneratorClient() {
 
         <div className="grid grid-cols-3 gap-3 pt-1">
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label htmlFor="QrGeneratorClient6" className="mb-1 block text-xs font-medium text-zinc-500">
               Foreground
             </label>
-            <input
+            <input id="QrGeneratorClient6"
               type="color"
               value={fgColor}
               onChange={(e) => setFgColor(e.target.value)}
@@ -197,10 +197,10 @@ export function QrGeneratorClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label htmlFor="QrGeneratorClient7" className="mb-1 block text-xs font-medium text-zinc-500">
               Background
             </label>
-            <input
+            <input id="QrGeneratorClient7"
               type="color"
               value={bgColor}
               onChange={(e) => setBgColor(e.target.value)}
@@ -208,10 +208,10 @@ export function QrGeneratorClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label htmlFor="QrGeneratorClient8" className="mb-1 block text-xs font-medium text-zinc-500">
               Error Level
             </label>
-            <select
+            <select id="QrGeneratorClient8"
               value={ecc}
               onChange={(e) => setEcc(e.target.value as "L" | "M" | "Q" | "H")}
               className="h-10 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"

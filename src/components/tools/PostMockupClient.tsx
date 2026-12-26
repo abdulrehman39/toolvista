@@ -10,7 +10,7 @@ const CARD_THEMES = {
     card: "#09090b",
     border: "#27272a",
     text: "#f4f4f5",
-    muted: "#71717a",
+    muted: "#a1a1aa",
   },
   dim: {
     label: "Slate Dim",
@@ -33,7 +33,7 @@ const CARD_THEMES = {
 function wrapCanvasLines(
   ctx: CanvasRenderingContext2D,
   text: string,
-  maxWidth: number
+  maxWidth: number,
 ): string[] {
   const out: string[] = [];
   for (const rawLine of text.split("\n")) {
@@ -62,7 +62,7 @@ export function PostMockupClient() {
   const [handle, setHandle] = useState("rehman_dev");
   const [verified, setVerified] = useState(true);
   const [content, setContent] = useState(
-    "Shipped 21 local-first browser utilities in Next.js with zero server uploads and clean monochrome UI.\n\nFast tools always beat bloated SaaS."
+    "Shipped 21 local-first browser utilities in Next.js with zero server uploads and clean monochrome UI.\n\nFast tools always beat bloated SaaS.",
   );
   const [timestamp, setTimestamp] = useState("10:42 PM · Nov 30, 2026");
   const [reposts, setReposts] = useState("148");
@@ -172,7 +172,7 @@ export function PostMockupClient() {
     ctx.fillText(
       `${reposts} Reposts     ${likes} Likes`,
       pad + innerPad,
-      fy + 34
+      fy + 34,
     );
 
     const a = document.createElement("a");
@@ -187,10 +187,14 @@ export function PostMockupClient() {
       <div className="space-y-4 lg:col-span-6">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient0"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Display Name
             </label>
             <input
+              id="PostMockupClient0"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -198,10 +202,14 @@ export function PostMockupClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient1"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Handle
             </label>
             <input
+              id="PostMockupClient1"
               type="text"
               value={handle}
               onChange={(e) => setHandle(e.target.value)}
@@ -211,10 +219,14 @@ export function PostMockupClient() {
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-zinc-500">
+          <label
+            htmlFor="PostMockupClient2"
+            className="mb-1 block text-xs font-medium text-zinc-500"
+          >
             Post Content
           </label>
           <textarea
+            id="PostMockupClient2"
             rows={4}
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -224,10 +236,14 @@ export function PostMockupClient() {
 
         <div className="grid grid-cols-3 gap-2.5">
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient3"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Reposts
             </label>
             <input
+              id="PostMockupClient3"
               type="text"
               value={reposts}
               onChange={(e) => setReposts(e.target.value)}
@@ -235,10 +251,14 @@ export function PostMockupClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient4"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Likes
             </label>
             <input
+              id="PostMockupClient4"
               type="text"
               value={likes}
               onChange={(e) => setLikes(e.target.value)}
@@ -246,10 +266,14 @@ export function PostMockupClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient5"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Views
             </label>
             <input
+              id="PostMockupClient5"
               type="text"
               value={views}
               onChange={(e) => setViews(e.target.value)}
@@ -260,10 +284,14 @@ export function PostMockupClient() {
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient6"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Timestamp
             </label>
             <input
+              id="PostMockupClient6"
               type="text"
               value={timestamp}
               onChange={(e) => setTimestamp(e.target.value)}
@@ -271,10 +299,14 @@ export function PostMockupClient() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="PostMockupClient7"
+              className="mb-1 block text-xs font-medium text-zinc-500"
+            >
               Card Theme
             </label>
             <select
+              id="PostMockupClient7"
               value={themeKey}
               onChange={(e) =>
                 setThemeKey(e.target.value as keyof typeof CARD_THEMES)
@@ -358,10 +390,7 @@ export function PostMockupClient() {
             {content}
           </p>
 
-          <div
-            style={{ color: theme.muted }}
-            className="mt-4 text-xs"
-          >
+          <div style={{ color: theme.muted }} className="mt-4 text-xs">
             {timestamp} · <strong style={{ color: theme.text }}>{views}</strong>{" "}
             Views
           </div>

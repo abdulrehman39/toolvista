@@ -22,9 +22,9 @@ export function ImageCropperExifClient() {
   const [zoom, setZoom] = useState(100);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
-  const [format, setFormat] = useState<"image/jpeg" | "image/png" | "image/webp">(
-    "image/jpeg"
-  );
+  const [format, setFormat] = useState<
+    "image/jpeg" | "image/png" | "image/webp"
+  >("image/jpeg");
   const [dims, setDims] = useState({ w: 0, h: 0 });
 
   const loadFile = (file?: File) => {
@@ -92,6 +92,14 @@ export function ImageCropperExifClient() {
   return (
     <div className="space-y-6">
       <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -105,6 +113,7 @@ export function ImageCropperExifClient() {
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => loadFile(e.target.files?.[0])}
         />
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
@@ -114,7 +123,8 @@ export function ImageCropperExifClient() {
           Drop Image to Crop Aspect Ratio &amp; Strip Hidden EXIF Metadata
         </h3>
         <p className="mt-1 text-xs text-slate-500">
-          Removes GPS coordinates, camera serials, and timestamps via clean pixel re-encoding
+          Removes GPS coordinates, camera serials, and timestamps via clean
+          pixel re-encoding
         </p>
       </div>
 
@@ -145,8 +155,20 @@ export function ImageCropperExifClient() {
 
             {[
               { label: "Zoom", val: zoom, set: setZoom, min: 100, max: 250 },
-              { label: "Pan X", val: offsetX, set: setOffsetX, min: -100, max: 100 },
-              { label: "Pan Y", val: offsetY, set: setOffsetY, min: -100, max: 100 },
+              {
+                label: "Pan X",
+                val: offsetX,
+                set: setOffsetX,
+                min: -100,
+                max: 100,
+              },
+              {
+                label: "Pan Y",
+                val: offsetY,
+                set: setOffsetY,
+                min: -100,
+                max: 100,
+              },
             ].map((c) => (
               <div
                 key={c.label}
@@ -161,6 +183,7 @@ export function ImageCropperExifClient() {
                   </span>
                 </div>
                 <input
+                  aria-label={c.label}
                   type="range"
                   min={c.min}
                   max={c.max}
@@ -171,14 +194,18 @@ export function ImageCropperExifClient() {
             ))}
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label
+                htmlFor="ImageCropperExifClient0"
+                className="mb-1 block text-xs font-medium text-slate-500"
+              >
                 Export Format
               </label>
               <select
+                id="ImageCropperExifClient0"
                 value={format}
                 onChange={(e) =>
                   setFormat(
-                    e.target.value as "image/jpeg" | "image/png" | "image/webp"
+                    e.target.value as "image/jpeg" | "image/png" | "image/webp",
                   )
                 }
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"

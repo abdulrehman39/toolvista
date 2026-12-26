@@ -129,13 +129,13 @@ export function ColorConverterShadesClient() {
             Base HEX Color
           </label>
           <div className="flex items-center gap-2.5">
-            <input
+            <input aria-label="Foreground picker"
               type="color"
               value={rgbToHex(rgb[0], rgb[1], rgb[2])}
               onChange={(e) => setHexInput(e.target.value.toUpperCase())}
               className="h-11 w-14 cursor-pointer rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-950"
             />
-            <input
+            <input aria-label="Foreground hex"
               type="text"
               value={hexInput}
               onChange={(e) => setHexInput(e.target.value)}
@@ -204,7 +204,7 @@ export function ColorConverterShadesClient() {
             WCAG 2.1 Text Contrast Checker
           </div>
           <div className="flex items-center gap-2.5">
-            <input
+            <input aria-label="Background picker"
               type="color"
               value={
                 hexToRgb(contrastBg)
@@ -214,7 +214,7 @@ export function ColorConverterShadesClient() {
               onChange={(e) => setContrastBg(e.target.value.toUpperCase())}
               className="h-9 w-12 cursor-pointer rounded border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900"
             />
-            <input
+            <input aria-label="Background hex"
               type="text"
               value={contrastBg}
               onChange={(e) => setContrastBg(e.target.value)}

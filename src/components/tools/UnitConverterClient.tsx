@@ -142,10 +142,10 @@ export function UnitConverterClient() {
       {/* Input Row */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+          <label htmlFor="UnitConverterClient0" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Input Value
           </label>
-          <input
+          <input id="UnitConverterClient0"
             type="number"
             inputMode="decimal"
             step="any"
@@ -156,10 +156,10 @@ export function UnitConverterClient() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+          <label htmlFor="UnitConverterClient1" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Source Unit
           </label>
-          <select
+          <select id="UnitConverterClient1"
             value={activeFrom.id}
             onChange={(e) => setFromUnit(e.target.value)}
             className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm font-medium text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"

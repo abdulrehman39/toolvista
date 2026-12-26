@@ -6,7 +6,7 @@ const PLATFORMS = [
   { id: "pp_dom", label: "PayPal Standard (3.49% + $0.49)", pct: 3.49, fixed: 0.49 },
   { id: "pp_intl", label: "PayPal International (4.99% + $0.49)", pct: 4.99, fixed: 0.49 },
   { id: "stripe", label: "Stripe Cards (2.9% + $0.30)", pct: 2.9, fixed: 0.3 },
-  { id: "upwork", label: "Upwork Freelancer (10%)", pct: 10, fixed: 0 },
+  { id: "upwork", label: "Upwork example (10%)", pct: 10, fixed: 0 },
   { id: "fiverr", label: "Fiverr Seller (20%)", pct: 20, fixed: 0 },
   { id: "custom", label: "Custom Fee Structure", pct: 3.5, fixed: 0.3 },
 ];
@@ -53,6 +53,7 @@ export function PaymentFeeClient() {
 
   return (
     <div className="space-y-6">
+      <p className="text-sm">Rates are examples. Check your agreement or <a className="underline" href="https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee">Upwork contract fee</a> and edit the fields below.</p>
       <div className="flex flex-wrap gap-1.5">
         {PLATFORMS.map((p) => (
           <button
@@ -72,10 +73,10 @@ export function PaymentFeeClient() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
+          <label htmlFor="PaymentFeeClient0" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
             Transaction / Target Amount ($)
           </label>
-          <input
+          <input id="PaymentFeeClient0"
             type="number"
             inputMode="decimal"
             min={0}
@@ -86,10 +87,10 @@ export function PaymentFeeClient() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
+          <label htmlFor="PaymentFeeClient1" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
             Percentage Fee (%)
           </label>
-          <input
+          <input id="PaymentFeeClient1"
             type="number"
             inputMode="decimal"
             min={0}
@@ -104,10 +105,10 @@ export function PaymentFeeClient() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
+          <label htmlFor="PaymentFeeClient2" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400">
             Fixed Fee ($)
           </label>
-          <input
+          <input id="PaymentFeeClient2"
             type="number"
             inputMode="decimal"
             min={0}

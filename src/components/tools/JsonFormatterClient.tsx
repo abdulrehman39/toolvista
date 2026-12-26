@@ -76,7 +76,7 @@ export function JsonFormatterClient() {
             Sort Keys
           </button>
 
-          <select
+          <select aria-label="Indentation"
             value={indent}
             onChange={(e) => setIndent(Number(e.target.value))}
             className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-xs font-medium text-zinc-700 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
@@ -113,7 +113,7 @@ export function JsonFormatterClient() {
         </div>
       )}
 
-      <textarea
+      <textarea aria-label="JSON input"
         rows={14}
         spellCheck={false}
         value={input}

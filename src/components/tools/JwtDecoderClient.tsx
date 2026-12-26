@@ -64,10 +64,10 @@ export function JwtDecoderClient() {
   return (
     <div className="space-y-5">
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+        <label htmlFor="JwtDecoderClient0" className="mb-1.5 block text-xs font-medium text-zinc-500">
           Encoded JWT (Bearer prefix stripped automatically)
         </label>
-        <textarea
+        <textarea id="JwtDecoderClient0"
           rows={4}
           spellCheck={false}
           value={token}

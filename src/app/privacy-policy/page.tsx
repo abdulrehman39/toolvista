@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
+const title = "Privacy Policy — Local Data Protection";
+const description = `Official Privacy Policy for ${SITE_CONFIG.name} covering 100% client-side file privacy, Google Analytics (GA4), AdSense cookies, GDPR, and CCPA rights.`;
+const url = "/privacy-policy";
+const images = ["/og-image.png"];
+
 export const metadata: Metadata = {
-  title: "Privacy Policy — Local Data Protection",
-  description: `Official Privacy Policy for ${SITE_CONFIG.name} covering 100% client-side file privacy, Google Analytics (GA4), AdSense cookies, GDPR, and CCPA rights.`,
-  alternates: {
-    canonical: "/privacy-policy",
-  },
+  title, description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, siteName: SITE_CONFIG.name, type: "website" },
+  twitter: { title, description, images, card: "summary_large_image" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -53,8 +57,8 @@ export default function PrivacyPolicyPage() {
             To improve usability without requiring user accounts, we use your
             browser&apos;s local storage strictly on your own device to remember
             non-personal interface preferences, including Light/Dark theme
-            selection, pinned favorite tools, recently opened tools, and cookie
-            notice dismissal. You can clear these at any time via your browser
+            selection, pinned favorite tools, recently opened tools, and analytics
+            consent choices. You can clear these at any time via your browser
             settings.
           </p>
         </section>
@@ -64,7 +68,7 @@ export default function PrivacyPolicyPage() {
             3. Analytics &amp; Traffic Measurement (Google Analytics 4)
           </h2>
           <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
-            We use Google Analytics 4 (GA4) and Google Tag Manager to understand
+            If you opt in through Analytics settings in the footer, we use Google Analytics 4 (GA4) and Google Tag Manager to understand
             aggregate, anonymized usage trends—such as which tool pages are
             visited most frequently, device categories, and general geographic
             regions—so we can improve performance and build better utilities.

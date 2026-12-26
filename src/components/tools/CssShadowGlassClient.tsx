@@ -67,7 +67,7 @@ export function CssShadowGlassClient() {
                 {ctrl.unit}
               </span>
             </div>
-            <input
+            <input aria-label={ctrl.label}
               type="range"
               min={ctrl.min}
               max={ctrl.max}

@@ -301,7 +301,7 @@ export function HomeExplorer() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-50/80 px-3 py-1 font-mono text-[11px] font-medium text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-                {TOOLS.length} Browser-Native Utilities • 100% Local Privacy
+                {TOOLS.length} Browser-Native Utilities • No account required
               </div>
               <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
                 Free Online Tools for PDF, Calculators &amp; Code.
@@ -359,7 +359,7 @@ export function HomeExplorer() {
           <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-xs">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Search tools"
                 ref={searchRef}
                 type="search"
                 value={query}

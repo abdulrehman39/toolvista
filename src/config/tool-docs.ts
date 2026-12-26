@@ -40,7 +40,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "Why is Reducing-Balance interest almost half of Flat-Rate interest?",
+        question:
+          "Why is Reducing-Balance interest almost half of Flat-Rate interest?",
         answer:
           "In a reducing-balance loan, every EMI payment reduces your principal balance, so subsequent months accrue interest on a smaller balance. In a flat-rate loan, interest is charged on 100% of the original principal for every single year.",
       },
@@ -141,7 +142,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "Universal Unit & Marla/Kanal Area Converter",
     seoDescription:
       "Convert Length, Weight, Temperature, Digital Storage (MB/GB/TB), Speed, and Land Area (Sq Ft, Acre, Marla, Kanal) across all units simultaneously.",
-    guideTitle: "Simultaneous Multi-Unit Conversion for Science, Tech & Real Estate",
+    guideTitle:
+      "Simultaneous Multi-Unit Conversion for Science, Tech & Real Estate",
     guideParagraphs: [
       "Traditional converters force you to pick one source unit and one destination unit one pair at a time. ToolVista converts your input across every major unit in that category simultaneously so you can compare Metric, Imperial, and regional values at a glance.",
       "In addition to everyday Length (mm, cm, m, km, inches, feet, yards, miles), Weight (mg, g, kg, lbs, oz, metric tons), Temperature (Celsius, Fahrenheit, Kelvin), Speed, and Binary Storage (B, KB, MB, GB, TB), our Area converter includes standard South Asian real-estate units including Square Feet, Square Yards, Marla (272.25 ft²), Kanal, Acres, and Hectares.",
@@ -158,12 +160,14 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "Under standard land measurement, 1 Marla equals 272.25 square feet (30.25 square yards), and 1 Kanal equals 20 Marlas (5,445 square feet or 605 square yards).",
       },
       {
-        question: "Does Data Storage use 1024 binary or 1000 decimal multiples?",
+        question:
+          "Does Data Storage use 1024 binary or 1000 decimal multiples?",
         answer:
           "Our Data Storage converter uses standard binary computing multiples where 1 KB = 1,024 Bytes, 1 MB = 1,024 KB, 1 GB = 1,024 MB, and 1 TB = 1,024 GB.",
       },
       {
-        question: "At what temperature do Celsius and Fahrenheit read the same number?",
+        question:
+          "At what temperature do Celsius and Fahrenheit read the same number?",
         answer: "−40°C is exactly equal to −40°F.",
       },
     ],
@@ -172,22 +176,24 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   "image-compressor": {
     seoTitle: "Free Image Compressor & WebP Size Reducer",
     seoDescription:
-      "Compress JPG, PNG, and WebP images up to 85% smaller right in your browser. Resize photo dimensions and reduce image size in KB with zero server uploads.",
-    guideTitle: "Shrink Photo File Sizes Locally Without Uploading Personal Images",
+      "Resize photos and compare JPG, PNG and WebP file sizes in your browser. Adjust image quality and width for a target size in KB without uploading files.",
+    guideTitle:
+      "Shrink Photo File Sizes Locally Without Uploading Personal Images",
     guideParagraphs: [
       "Modern smartphone cameras capture 4 MB to 12 MB photos that slow down website loading speeds and get rejected by online job portals, passport forms, and university admission systems enforcing strict 50 KB, 100 KB, or 200 KB file-size caps.",
       "Unlike cloud-based image compressors that upload your private ID cards, family photos, and client assets to remote servers, ToolVista runs 100% locally inside your browser using hardware-accelerated HTML5 Canvas encoding. Your files never leave your device.",
-      "Converting heavy PNG or JPEG graphics into modern WebP format at 78%–82% quality routinely reduces file weight by 70% to 85% with virtually zero noticeable loss in sharpness.",
+      "In a Chrome test, our 1200 × 630 ToolVista preview graphic was 7,428 bytes as a PNG. At 78% quality with no resizing, the WebP version grew to 12,372 bytes. For simple graphics, keep the original if it is smaller. For photos, compare JPEG and WebP and check fine details at full size.",
     ],
     steps: [
       "Click the upload zone or drag and drop any JPG, PNG, or WebP image.",
-      "Choose WebP (smallest size), JPEG (universal compatibility), or PNG.",
+      "Try WebP or JPEG for photos and PNG for crisp text or diagrams.",
       "Slide Compression Quality and optionally enter a Max Width in pixels to downscale.",
       "Compare Original vs. Compressed KB size and click Download.",
     ],
     faqs: [
       {
-        question: "How do I compress a photo under 50 KB or 100 KB for an online form?",
+        question:
+          "How do I compress a photo under 50 KB or 100 KB for an online form?",
         answer:
           "Select WebP or JPEG output, set Max Width to 800px or 1000px if the original photo is huge, and slide Quality down until the live Compressed readout sits just below your target KB limit.",
       },
@@ -197,7 +203,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "Never. Every pixel is decoded, resized, and compressed inside your own browser tab with zero network uploads.",
       },
       {
-        question: "What happens to transparent PNG backgrounds when converting to JPEG?",
+        question:
+          "What happens to transparent PNG backgrounds when converting to JPEG?",
         answer:
           "Because JPEG does not support alpha transparency, ToolVista automatically fills transparent areas with clean solid white instead of turning them black. Use WebP or PNG to preserve transparency.",
       },
@@ -231,7 +238,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "No. PDF assembly happens entirely inside your browser memory using client-side JavaScript, keeping confidential IDs and contracts completely private.",
       },
       {
-        question: "Which Page Size option prevents white borders around photos?",
+        question:
+          "Which Page Size option prevents white borders around photos?",
         answer:
           "Select 'Fit Image Dimensions' to size each PDF page to the exact width and height of its photo with zero margins.",
       },
@@ -255,7 +263,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "Do QR codes created on ToolVista ever expire or have scan limits?",
+        question:
+          "Do QR codes created on ToolVista ever expire or have scan limits?",
         answer:
           "Never. Because data is encoded directly inside the static QR pattern without third-party redirect servers, your QR code works forever with unlimited scans.",
       },
@@ -304,7 +313,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "YT Thumbnail Downloader — Save MaxRes HD Free",
     seoDescription:
       "Paste any YouTube or Shorts URL to preview and download free 1280×720 MaxRes HD, SD & HQ YT thumbnails in one click. No watermark, no login required.",
-    guideTitle: "Preview & Grab Official High-Resolution YouTube Video Thumbnails",
+    guideTitle:
+      "Preview & Grab Official High-Resolution YouTube Video Thumbnails",
     guideParagraphs: [
       "Content creators, video editors, and bloggers often need to reference or archive the full-resolution cover image of a YouTube video or YouTube Short—whether recovering their own channel artwork or embedding clean video previews in documentation.",
       "Paste any standard watch link, shortened youtu.be URL, embed link, or Shorts URL to instantly pull all four official CDN resolutions: MaxRes HD (1280×720), Standard Definition (640×480), High Quality (480×360), and Medium Quality (320×180).",
@@ -345,7 +355,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "Why does Export 2x PNG look sharper than taking a manual screenshot?",
+        question:
+          "Why does Export 2x PNG look sharper than taking a manual screenshot?",
         answer:
           "The exporter renders vector text directly onto a 2x scaled HTML5 Canvas, preventing sub-pixel blur when uploaded to X, LinkedIn, or Notion.",
       },
@@ -360,7 +371,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "Social Post & Tweet Mockup Generator (PNG)",
     seoDescription:
       "Design clean social media post cards with custom name, @handle, verified badge, timestamp, and engagement metrics. Export high-res PNG mockups.",
-    guideTitle: "Design Clean Social Post Cards for Slides, Marketing & Tutorials",
+    guideTitle:
+      "Design Clean Social Post Cards for Slides, Marketing & Tutorials",
     guideParagraphs: [
       "Designers, newsletter writers, and educators frequently showcase customer quotes, launch announcements, or copywriting examples in a familiar social post card layout. Customize author details, body text, theme (Lights Out, Slate Dim, or Clean Light), and engagement counters, then export a crisp 2x PNG card.",
     ],
@@ -387,7 +399,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "CSS Box-Shadow & Glassmorphism Generator",
     seoDescription:
       "Visually design smooth CSS box-shadows, corner radii, and frosted backdrop-blur glass surfaces. Copy clean CSS rules or Tailwind utility classes.",
-    guideTitle: "Craft Realistic CSS Elevation & Frosted Backdrop-Blur Surfaces",
+    guideTitle:
+      "Craft Realistic CSS Elevation & Frosted Backdrop-Blur Surfaces",
     guideParagraphs: [
       "Default harsh drop shadows make web cards look dated. Modern UI design achieves natural elevation by combining higher blur radii (24px–48px) with negative spread values (−4px to −12px) and subtle alpha opacity (0.06–0.18).",
       "Adjust every shadow axis interactively, test against both Light and Dark preview stages, optionally layer CSS backdrop-filter glass blur, and copy either standard CSS or a ready-to-use Tailwind arbitrary class.",
@@ -415,7 +428,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "HEX, RGB & HSL Converter + WCAG Contrast",
     seoDescription:
       "Convert HEX, RGB, and HSL colors, generate 10-step Tailwind-style 50–900 tint/shade palettes, and verify WCAG 2.1 AA/AAA text contrast ratios.",
-    guideTitle: "Color Space Conversion, Design-System Scales & WCAG Accessibility",
+    guideTitle:
+      "Color Space Conversion, Design-System Scales & WCAG Accessibility",
     guideParagraphs: [
       "Building a cohesive UI palette requires more than a single brand HEX code—you need lighter tints for subtle badge backgrounds (50–100), mid-tones for borders and hover states (400–600), and deep shades for dark surfaces and typography (800–900).",
       "Pick any color to convert instantly between HEX, RGB, and HSL, copy a complete 10-step lightness ramp, and test foreground-on-background readability against official W3C WCAG 2.1 Level AA and AAA contrast thresholds.",
@@ -449,7 +463,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "Free Online Word, Character & Case Counter",
     seoDescription:
       "Count words, characters, sentences, paragraphs, reading time, and top SEO keyword density in real time—plus convert UPPERCASE, lowercase, and Title Case.",
-    guideTitle: "Real-Time Writing Metrics, Case Transformation & Keyword Density",
+    guideTitle:
+      "Real-Time Writing Metrics, Case Transformation & Keyword Density",
     guideParagraphs: [
       "Whether drafting academic essays, SEO blog articles, YouTube scripts, or social media posts, hitting exact word and character targets matters: Google title tags display ~60 characters, meta descriptions ~155–160 characters, and X posts 280 characters.",
       "As you type or paste text, ToolVista computes live word count, character count (with and without spaces), sentence count, paragraph count, silent reading time (200 WPM), presentation speaking time (130 WPM), and top non-stopword keyword density.",
@@ -552,7 +567,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "Can ToolVista see or store the passwords generated on this page?",
+        question:
+          "Can ToolVista see or store the passwords generated on this page?",
         answer:
           "Impossible. Generation uses local browser Web Crypto APIs offline in RAM; nothing is ever logged or sent over the network.",
       },
@@ -580,7 +596,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "Why does valid JavaScript object syntax sometimes fail JSON validation?",
+        question:
+          "Why does valid JavaScript object syntax sometimes fail JSON validation?",
         answer:
           "Strict RFC 8259 JSON requires double quotes around both keys and string values, and forbids trailing commas, comments, and undefined values.",
       },
@@ -613,7 +630,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "No—Base64 is a public reversible encoding for transporting binary/UTF-8 data safely across text protocols, not encryption.",
       },
       {
-        question: "What is the difference between encodeURI and encodeURIComponent?",
+        question:
+          "What is the difference between encodeURI and encodeURIComponent?",
         answer:
           "Our URL Component mode uses encodeURIComponent, which safely encodes reserved query characters (&, =, +, ?, #) inside individual URL parameter values.",
       },
@@ -652,7 +670,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     seoTitle: "UUID v4, SHA-256 Hash & Unix Time Converter",
     seoDescription:
       "Generate bulk cryptographic v4 UUIDs, compute SHA-1, SHA-256, SHA-384, and SHA-512 hex hashes, and convert Unix epoch timestamps to UTC & local dates.",
-    guideTitle: "Three Essential Backend Utilities: UUID v4, SHA Digests & Epoch Time",
+    guideTitle:
+      "Three Essential Backend Utilities: UUID v4, SHA Digests & Epoch Time",
     guideParagraphs: [
       "Backend and database engineers reach for UUIDs, cryptographic checksums, and epoch timestamp conversions dozens of times a week. ToolVista combines all three in a fast, zero-latency browser workspace.",
       "Generate up to 50 RFC 4122 version-4 UUIDs at once (with optional uppercase or hyphen-free formatting), compute hardware-accelerated SHA-1, SHA-256, SHA-384, and SHA-512 digests via Web Crypto SubtleCrypto, or convert 10-digit Unix seconds and 13-digit milliseconds into ISO 8601 UTC and local timezone strings.",
@@ -669,7 +688,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "UUID v4 contains 122 cryptographically random bits (5.3 × 10³⁶ possibilities), making accidental collision practically impossible across astronomical scales.",
       },
       {
-        question: "Does the Epoch converter support both seconds and milliseconds?",
+        question:
+          "Does the Epoch converter support both seconds and milliseconds?",
         answer:
           "Yes—10-digit Unix timestamps (seconds) and 13-digit JavaScript timestamps (milliseconds) are detected and converted automatically.",
       },
@@ -692,7 +712,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
       expression:
         "Grand Total = (Subtotal − Discount) + ((Subtotal − Discount) × Tax %)",
       caption:
-        "Discounts are deducted from the itemized subtotal before calculating GST, VAT, or sales tax.",
+        "The sample invoice totals $1,700 from one $1,200 project and two $250 audits. A 10% discount removes $170. A 5% tax on the remaining $1,530 adds $76.50, bringing the total due to $1,606.50.",
     },
     steps: [
       "Enter your Invoice Number, Currency, Issue Date, Due Date, and optional Brand Logo.",
@@ -722,13 +742,12 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
   "payment-fee-calculator": {
     seoTitle: "PayPal, Stripe, Fiverr & Upwork Fee Calculator",
     seoDescription:
-      "Calculate exact Stripe, PayPal, Fiverr (20%), Upwork (10%), and Wise fees. Find net payout or reverse invoice gross-up to receive your target payout.",
-    guideTitle:
-      "Master Payment Gateway Fees & Reverse Invoice Gross-Up Math",
+      "Estimate Stripe, PayPal, Fiverr and Upwork fees with editable rates. Calculate net payout or the invoice needed for a target amount.",
+    guideTitle: "Master Payment Gateway Fees & Reverse Invoice Gross-Up Math",
     guideParagraphs: [
-      "Payment processors and freelance marketplaces deduct percentage fees plus fixed per-transaction charges before funds hit your bank account. When a client agrees to pay $1,000, standard Stripe (2.9% + $0.30) or international PayPal (4.4% + $0.30) deductions quietly trim dozens of dollars off your net payout.",
-      "A common mistake freelancers make when passing fees to clients is simply adding 2.9% on top of $1,000 ($1,029)—which still leaves you short because Stripe charges 2.9% on the new $1,029 total! ToolVista uses exact algebraic gross-up math so your net payout lands on the exact cent you want.",
-      "Switch instantly between Stripe Domestic, Stripe International, PayPal Standard, PayPal International, Fiverr (20%), Upwork (10%), Wise, or custom merchant rates.",
+      "At an example rate of 4.99% plus $0.49, a $100 payment costs $5.48 and leaves $94.52. Presets illustrate fee structures. Check your contract, country and transaction type before quoting a client.",
+      "Adding the percentage to your target misses the fee on the extra amount. Divide by the fraction you keep after fees instead. Currency conversion, taxes and processor rounding may change your payout.",
+      "Use Custom Fee Structure to enter the percentage and fixed amount from your payment agreement.",
     ],
     formulaBox: {
       title: "Exact Reverse Invoice (Gross-Up) Formula",
@@ -738,20 +757,21 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
         "Example: To receive exactly $1,000.00 net after 2.9% + $0.30, invoice ($1000 + $0.30) ÷ (1 − 0.029) = $1,030.18.",
     },
     steps: [
-      "Select a payment platform preset (Stripe, PayPal, Fiverr, Upwork, Wise) or customize % + fixed fee.",
-      "Choose 'Fee from Charge' (what you keep) or 'Reverse Gross-Up' (what to invoice).",
-      "Enter the transaction amount to see exact gateway deduction, effective fee %, and net payout.",
+      "Select a preset or enter custom rates.",
+      "Enter the payment or target amount. Both results update together.",
+      "Read the net payout for an existing invoice or use the reverse calculation for a new quote.",
     ],
     faqs: [
       {
-        question: "Why can't I just add 2.9% + $0.30 to pass Stripe fees to a client?",
+        question:
+          "Why can't I just add 2.9% + $0.30 to pass Stripe fees to a client?",
         answer:
           "Because the processor charges its percentage fee on the total invoiced amount, including the extra fee itself. Dividing by (1 − rate) solves the exact gross-up amount.",
       },
       {
         question: "How much commission do Fiverr and Upwork deduct?",
         answer:
-          "Fiverr deducts a flat 20% seller service fee on orders, while Upwork charges a 10% freelancer service fee on standard contracts.",
+          "The Fiverr example uses 20%. Upwork freelancer fees range from 0% to 15% per contract. Replace the 10% example with the rate shown on your offer.",
       },
       {
         question: "Can I enter custom local merchant or card machine rates?",
@@ -774,8 +794,7 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     formulaBox: {
       title: "Compound Principal + Recurring Monthly Contribution Formula",
-      expression:
-        "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]",
+      expression: "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]",
       caption:
         "Where P = Initial Deposit, PMT = Periodic Contribution, r = Annual Return Rate, n = Compounding Frequency, and t = Years.",
     },
@@ -829,7 +848,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "What is a good Break-Even ROAS for dropshipping or D2C brands?",
+        question:
+          "What is a good Break-Even ROAS for dropshipping or D2C brands?",
         answer:
           "Most healthy D2C products maintain a 40%–65% gross margin before ads, corresponding to a Break-Even ROAS between 1.54x and 2.50x. Any campaign ROAS above break-even generates net profit.",
       },
@@ -891,17 +911,18 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     guideParagraphs: [
       "Airport photo booths and studio chains charge steep markups for basic passport and visa photos. With a well-lit smartphone portrait against a plain wall, ToolVista lets you align, zoom, and export official 300 DPI biometric ID photos in under a minute.",
       "Select official presets including US & India Visa (2×2 inch / 600×600 px), UK, Europe Schengen, Australia & Pakistan NADRA/Passport (35×45 mm / 413×531 px), Canada Passport (50×70 mm), or UAE/China Visa (33×48 mm) with a live head-and-chin alignment oval.",
-      "Need physical prints? Click Download 4×6\" Print Sheet (1800×1200 px at 300 DPI) to tile multiple cut-ready photos onto a standard postcard sheet that costs pennies to print at any photo lab.",
+      'Need physical prints? Click Download 4×6" Print Sheet (1800×1200 px at 300 DPI) to tile multiple cut-ready photos onto a standard postcard sheet that costs pennies to print at any photo lab.',
     ],
     steps: [
       "Upload a clear front-facing portrait photo taken in even lighting.",
-      "Select your target country preset (2×2\" US, 35×45mm UK/Schengen/PK, etc.).",
+      'Select your target country preset (2×2" US, 35×45mm UK/Schengen/PK, etc.).',
       "Adjust Zoom and Horizontal/Vertical sliders so your head fits inside the biometric guide oval.",
-      "Download the Single 300 DPI Photo (for online portals) or the 4×6\" Printable Sheet.",
+      'Download the Single 300 DPI Photo (for online portals) or the 4×6" Printable Sheet.',
     ],
     faqs: [
       {
-        question: "What pixel resolution is a 2×2 inch or 35×45mm photo at 300 DPI?",
+        question:
+          "What pixel resolution is a 2×2 inch or 35×45mm photo at 300 DPI?",
         answer:
           "At standard 300 DPI print density, a 2×2 inch US passport photo is 600×600 pixels, and a 35×45mm UK/Schengen/Pakistan photo is 413×531 pixels.",
       },
@@ -941,7 +962,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "Drawing image pixels onto an HTML5 Canvas copies only pure RGB/RGBA pixel values and writes a brand-new image file without copying any camera EXIF, GPS, or thumbnail headers.",
       },
       {
-        question: "Which aspect ratio is best for Instagram, YouTube, and LinkedIn?",
+        question:
+          "Which aspect ratio is best for Instagram, YouTube, and LinkedIn?",
         answer:
           "Use 16:9 for YouTube thumbnails and blog headers, 1:1 or 4:5 for Instagram and LinkedIn feed posts, and 9:16 for Reels, Shorts, and Stories.",
       },
@@ -971,14 +993,15 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
     ],
     faqs: [
       {
-        question: "What favicon size does Google Search require for search result icons?",
+        question:
+          "What favicon size does Google Search require for search result icons?",
         answer:
           "Google Search documentation recommends favicons that are a multiple of 48px square (such as 48×48, 96×96, or 192×192) or a scalable SVG icon.",
       },
       {
         question: "Why do iPhones need a separate 180×180 Apple Touch Icon?",
         answer:
-          "Safari on iOS uses `<link rel=\"apple-touch-icon\" sizes=\"180x180\">` when users tap 'Add to Home Screen' so the icon appears Retina-sharp.",
+          'Safari on iOS uses `<link rel="apple-touch-icon" sizes="180x180">` when users tap \'Add to Home Screen\' so the icon appears Retina-sharp.',
       },
       {
         question: "Are my uploaded brand logos stored anywhere?",
@@ -1048,7 +1071,8 @@ export const TOOL_DOCS: Record<string, ToolDoc> = {
           "Nested objects are recursively flattened into dot-separated column headers (e.g., `user.address.city`), while arrays inside fields are serialized cleanly as JSON strings.",
       },
       {
-        question: "Will Microsoft Excel display UTF-8 symbols and currencies properly?",
+        question:
+          "Will Microsoft Excel display UTF-8 symbols and currencies properly?",
         answer:
           "Yes—downloaded `.csv` files include a UTF-8 Byte Order Mark (BOM) so Excel recognizes £, €, ₹, Urdu/Arabic text, and accented names without garbled characters.",
       },

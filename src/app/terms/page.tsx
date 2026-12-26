@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
+const title = "Terms of Use, Service & Legal Disclaimers";
+const description = `Read the official Terms of Service, Acceptable Use Policy, and Financial, Tax, and Health Disclaimers for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}).`;
+const url = "/terms";
+const images = ["/og-image.png"];
+
 export const metadata: Metadata = {
-  title: "Terms of Use, Service & Legal Disclaimers",
-  description: `Read the official Terms of Service, Acceptable Use Policy, and Financial, Tax, and Health Disclaimers for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}).`,
-  alternates: {
-    canonical: "/terms",
-  },
+  title, description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, siteName: SITE_CONFIG.name, type: "website" },
+  twitter: { title, description, images, card: "summary_large_image" },
 };
 
 export default function TermsPage() {

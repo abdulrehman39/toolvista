@@ -70,10 +70,10 @@ export function TextDiffClient() {
     <div className="space-y-5">
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+          <label htmlFor="TextDiffClient0" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Original Text (A)
           </label>
-          <textarea
+          <textarea id="TextDiffClient0"
             rows={7}
             spellCheck={false}
             value={left}
@@ -82,10 +82,10 @@ export function TextDiffClient() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+          <label htmlFor="TextDiffClient1" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Modified Text (B)
           </label>
-          <textarea
+          <textarea id="TextDiffClient1"
             rows={7}
             spellCheck={false}
             value={right}

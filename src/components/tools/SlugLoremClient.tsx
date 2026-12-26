@@ -18,19 +18,19 @@ export function SlugLoremClient() {
 
   // Slug state
   const [titleInput, setTitleInput] = useState(
-    "How to Build Fast & Private Next.js Web Tools (2026 Guide!)"
+    "How to Build Fast & Private Next.js Web Tools (2026 Guide!)",
   );
   const [sep, setSep] = useState<"-" | "_">("-");
 
   // Lines state
   const [linesText, setLinesText] = useState(
-    "apple\nbanana\napple\ncherry\n\nbanana\ndate"
+    "apple\nbanana\napple\ncherry\n\nbanana\ndate",
   );
 
   // Lorem state
   const [loremCount, setLoremCount] = useState(3);
   const [loremUnit, setLoremUnit] = useState<"paragraphs" | "sentences">(
-    "paragraphs"
+    "paragraphs",
   );
 
   const slugOut = useMemo(() => {
@@ -48,7 +48,7 @@ export function SlugLoremClient() {
     if (loremUnit === "sentences") {
       return Array.from(
         { length: count },
-        (_, i) => LOREM_SENTENCES[i % LOREM_SENTENCES.length]
+        (_, i) => LOREM_SENTENCES[i % LOREM_SENTENCES.length],
       ).join(" ");
     }
     return Array.from({ length: count }, (_, p) => {
@@ -58,7 +58,9 @@ export function SlugLoremClient() {
     }).join("\n\n");
   }, [loremCount, loremUnit]);
 
-  const runLineOp = (op: "dedupe" | "sortAsc" | "sortDesc" | "nonEmpty" | "number") => {
+  const runLineOp = (
+    op: "dedupe" | "sortAsc" | "sortDesc" | "nonEmpty" | "number",
+  ) => {
     let arr = linesText.split("\n");
     if (op === "nonEmpty") arr = arr.filter((l) => l.trim().length > 0);
     if (op === "dedupe") arr = Array.from(new Set(arr));
@@ -100,10 +102,14 @@ export function SlugLoremClient() {
       {tab === "slug" && (
         <div className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+            <label
+              htmlFor="SlugLoremClient0"
+              className="mb-1.5 block text-xs font-medium text-zinc-500"
+            >
               Article Headline or Page Title
             </label>
             <input
+              id="SlugLoremClient0"
               type="text"
               value={titleInput}
               onChange={(e) => setTitleInput(e.target.value)}
@@ -119,7 +125,7 @@ export function SlugLoremClient() {
               className={`rounded px-2.5 py-1 font-mono text-xs ${
                 sep === "-"
                   ? "bg-blue-600 text-white hover:bg-blue-700 "
-                  : "border border-zinc-200 text-zinc-600 dark:border-zinc-800"
+                  : "border border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
               Hyphen (-)
@@ -130,7 +136,7 @@ export function SlugLoremClient() {
               className={`rounded px-2.5 py-1 font-mono text-xs ${
                 sep === "_"
                   ? "bg-blue-600 text-white hover:bg-blue-700 "
-                  : "border border-zinc-200 text-zinc-600 dark:border-zinc-800"
+                  : "border border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
               Underscore (_)
@@ -146,7 +152,11 @@ export function SlugLoremClient() {
               onClick={() => copyOut(slugOut)}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 "
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
               {copied ? "Copied" : "Copy Slug"}
             </button>
           </div>
@@ -168,7 +178,12 @@ export function SlugLoremClient() {
                 type="button"
                 onClick={() =>
                   runLineOp(
-                    b.op as "dedupe" | "sortAsc" | "sortDesc" | "nonEmpty" | "number"
+                    b.op as
+                      | "dedupe"
+                      | "sortAsc"
+                      | "sortDesc"
+                      | "nonEmpty"
+                      | "number",
                   )
                 }
                 className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
@@ -179,6 +194,7 @@ export function SlugLoremClient() {
           </div>
 
           <textarea
+            aria-label="Text lines"
             rows={8}
             value={linesText}
             onChange={(e) => setLinesText(e.target.value)}
@@ -202,6 +218,7 @@ export function SlugLoremClient() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <input
+              aria-label="Quantity"
               type="number"
               min={1}
               max={20}
@@ -210,6 +227,7 @@ export function SlugLoremClient() {
               className="w-20 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs font-semibold text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
             />
             <select
+              aria-label="Text unit"
               value={loremUnit}
               onChange={(e) =>
                 setLoremUnit(e.target.value as "paragraphs" | "sentences")
@@ -230,6 +248,7 @@ export function SlugLoremClient() {
           </div>
 
           <textarea
+            aria-label="Generated text"
             rows={7}
             readOnly
             value={loremOut}

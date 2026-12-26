@@ -141,10 +141,10 @@ export function Base64UrlCodecClient() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-500">
+          <label htmlFor="Base64UrlCodecClient0" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Input ({direction === "encode" ? "Plain Text" : "Encoded String"})
           </label>
-          <textarea
+          <textarea id="Base64UrlCodecClient0"
             rows={8}
             spellCheck={false}
             value={input}
@@ -183,7 +183,7 @@ export function Base64UrlCodecClient() {
               Decode Error: {error}
             </div>
           ) : (
-            <textarea
+            <textarea aria-label="Converted output"
               rows={8}
               readOnly
               value={output}

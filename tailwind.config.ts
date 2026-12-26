@@ -13,21 +13,21 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          '"Plus Jakarta Sans"',
+          '"Plus Jakarta Sans Variable"',
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
           "sans-serif",
         ],
         display: [
-          '"Space Grotesk"',
-          '"Plus Jakarta Sans"',
+          '"Space Grotesk Variable"',
+          '"Plus Jakarta Sans Variable"',
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
         mono: [
-          '"JetBrains Mono"',
+          '"JetBrains Mono Variable"',
           "ui-monospace",
           "SFMono-Regular",
           "Consolas",

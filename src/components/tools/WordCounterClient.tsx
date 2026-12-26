@@ -123,7 +123,7 @@ export function WordCounterClient() {
         ))}
       </div>
 
-      <textarea
+      <textarea aria-label="Text to count"
         rows={9}
         value={text}
         onChange={(e) => setText(e.target.value)}

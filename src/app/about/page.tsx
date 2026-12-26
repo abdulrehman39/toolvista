@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, SITE_CONFIG, TOOLS } from "@/config/site";
 
+const title = "About Us — Privacy-First Online Tools";
+const description = `Learn how ${SITE_CONFIG.name} builds 33+ fast, accurate, and 100% browser-private online calculators, PDF/image converters, and developer utilities.`;
+const url = "/about";
+const images = ["/og-image.png"];
+
 export const metadata: Metadata = {
-  title: "About Us — Privacy-First Online Tools",
-  description: `Learn how ${SITE_CONFIG.name} builds 33+ fast, accurate, and 100% browser-private online calculators, PDF/image converters, and developer utilities.`,
-  alternates: {
-    canonical: "/about",
-  },
+  title, description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, siteName: SITE_CONFIG.name, type: "website" },
+  twitter: { title, description, images, card: "summary_large_image" },
 };
 
 export default function AboutPage() {

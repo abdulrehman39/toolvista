@@ -173,7 +173,7 @@ export function RegexTesterClient() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex min-w-[260px] flex-1 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-blue-600 dark:border-slate-800 dark:bg-slate-950">
             <span className="select-none font-mono text-sm font-bold text-slate-400">/</span>
-            <input
+            <input aria-label="Regular expression"
               type="text"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
@@ -227,10 +227,10 @@ export function RegexTesterClient() {
       {/* Test String + Highlighted Output */}
       <div className="grid gap-5 lg:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="RegexTesterClient0" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
             Test String Input
           </label>
-          <textarea
+          <textarea id="RegexTesterClient0"
             rows={8}
             value={testText}
             onChange={(e) => setTestText(e.target.value)}

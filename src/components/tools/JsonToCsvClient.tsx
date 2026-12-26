@@ -276,8 +276,8 @@ export function JsonToCsvClient() {
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-slate-500">Delimiter:</label>
-          <select
+          <label htmlFor="JsonToCsvClient0" className="text-xs font-medium text-slate-500">Delimiter:</label>
+          <select id="JsonToCsvClient0"
             value={delimiter}
             onChange={(e) => setDelimiter(e.target.value as "," | ";" | "\t")}
             className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
@@ -307,7 +307,7 @@ export function JsonToCsvClient() {
               Load Sample JSON
             </button>
           </div>
-          <textarea
+          <textarea aria-label="Source data"
             rows={12}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -348,7 +348,7 @@ export function JsonToCsvClient() {
               Syntax Error: {conversion.error}
             </div>
           ) : (
-            <textarea
+            <textarea aria-label="Converted data"
               rows={12}
               readOnly
               value={conversion.output}

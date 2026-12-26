@@ -1,3 +1,6 @@
+const adId = process.env.NEXT_PUBLIC_ADSENSE_ID || "";
+const validPublisher = /^ca-pub-(?!0{16}$)\d{16}$/.test(adId);
+
 export type ToolCategory =
   | "finance"
   | "media"
@@ -68,12 +71,13 @@ export const SITE_CONFIG = {
 
   adsense: {
     defaultAdPreview: false,
-    enableLiveAds: false,
-    publisherId: "ca-pub-0000000000000000",
+    enableLiveAds:
+      validPublisher && process.env.NEXT_PUBLIC_ADS_ENABLED === "true",
+    publisherId: validPublisher ? adId : "",
     slots: {
-      headerLeaderboard: "1111111111",
-      inContentRectangle: "2222222222",
-      footerBanner: "3333333333",
+      headerLeaderboard: process.env.NEXT_PUBLIC_AD_HEADER || "",
+      inContentRectangle: process.env.NEXT_PUBLIC_AD_CONTENT || "",
+      footerBanner: process.env.NEXT_PUBLIC_AD_FOOTER || "",
     },
   },
 };
@@ -84,12 +88,32 @@ export const CATEGORIES: {
   shortLabel: string;
 }[] = [
   { id: "all", label: "All Tools", shortLabel: "All" },
-  { id: "finance", label: "Finance, Business & Calculators", shortLabel: "Finance" },
+  {
+    id: "finance",
+    label: "Finance, Business & Calculators",
+    shortLabel: "Finance",
+  },
   { id: "media", label: "PDF, Image & Photo Tools", shortLabel: "PDF & Image" },
-  { id: "social", label: "Creator, SEO & Mockup Tools", shortLabel: "Creator & SEO" },
-  { id: "design", label: "CSS, Favicon & Color Tools", shortLabel: "Design & CSS" },
-  { id: "text", label: "Text, Typing & String Tools", shortLabel: "Text & Typing" },
-  { id: "developer", label: "Developer, Data & Security", shortLabel: "Developer" },
+  {
+    id: "social",
+    label: "Creator, SEO & Mockup Tools",
+    shortLabel: "Creator & SEO",
+  },
+  {
+    id: "design",
+    label: "CSS, Favicon & Color Tools",
+    shortLabel: "Design & CSS",
+  },
+  {
+    id: "text",
+    label: "Text, Typing & String Tools",
+    shortLabel: "Text & Typing",
+  },
+  {
+    id: "developer",
+    label: "Developer, Data & Security",
+    shortLabel: "Developer",
+  },
 ];
 
 export const TOOLS: ToolMeta[] = [
@@ -138,7 +162,7 @@ export const TOOLS: ToolMeta[] = [
     name: "PayPal, Stripe & Freelance Fee Calculator",
     shortName: "PayPal & Stripe Fee",
     description:
-      "Calculate exact PayPal, Stripe, Upwork, and Fiverr processing fees—or reverse-calculate how much to invoice to receive your target net payout.",
+      "Estimate PayPal, Stripe, Upwork, and Fiverr processing fees—or reverse-calculate how much to invoice to receive your target net payout.",
     category: "finance",
     categoryLabel: "Finance, Business & Calculators",
     cpcTier: "High CPC",
@@ -291,7 +315,7 @@ export const TOOLS: ToolMeta[] = [
     name: "Image Compressor & Resizer",
     shortName: "Image Compressor",
     description:
-      "Compress JPG, PNG, and WebP images up to 85% smaller in KB and resize pixel dimensions locally.",
+      "Resize JPG, PNG and WebP images locally and compare file sizes before downloading.",
     category: "media",
     categoryLabel: "PDF, Image & Photo Tools",
     cpcTier: "High Traffic",
@@ -442,11 +466,7 @@ export const TOOLS: ToolMeta[] = [
     categoryLabel: "Creator, SEO & Mockup Tools",
     cpcTier: "High Traffic",
     iconName: "MessageSquareQuote",
-    keywords: [
-      "tweet to image",
-      "social post mockup",
-      "x post card generator",
-    ],
+    keywords: ["tweet to image", "social post mockup", "x post card generator"],
   },
 
   // =========================================================

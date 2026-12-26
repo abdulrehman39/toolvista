@@ -16,7 +16,7 @@ function extractYoutubeId(raw: string): string | null {
     if (v && v.length === 11) return v;
     const parts = url.pathname.split("/").filter(Boolean);
     const idx = parts.findIndex((p) =>
-      ["shorts", "embed", "live", "v"].includes(p)
+      ["shorts", "embed", "live", "v"].includes(p),
     );
     if (idx !== -1 && parts[idx + 1] && parts[idx + 1].length === 11) {
       return parts[idx + 1];
@@ -30,9 +30,7 @@ function extractYoutubeId(raw: string): string | null {
 }
 
 export function YoutubeThumbnailClient() {
-  const [urlInput, setUrlInput] = useState(
-    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  );
+  const [urlInput, setUrlInput] = useState("");
 
   const videoId = useMemo(() => extractYoutubeId(urlInput), [urlInput]);
 
@@ -60,10 +58,14 @@ export function YoutubeThumbnailClient() {
   return (
     <div className="space-y-6">
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <label
+          htmlFor="YoutubeThumbnailClient0"
+          className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+        >
           YouTube Video, Shorts, or Share URL (or 11-character Video ID)
         </label>
         <input
+          id="YoutubeThumbnailClient0"
           type="text"
           value={urlInput}
           onChange={(e) => setUrlInput(e.target.value)}

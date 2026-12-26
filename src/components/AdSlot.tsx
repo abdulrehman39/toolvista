@@ -20,8 +20,9 @@ export function AdSlot({
   const { showAdPreview } = useAppPreferences();
   const { enableLiveAds, publisherId, slots } = SITE_CONFIG.adsense;
 
+  const active = enableLiveAds && /^\d{10}$/.test(slots[slotKey]);
   useEffect(() => {
-    if (enableLiveAds && typeof window !== "undefined") {
+    if (active && typeof window !== "undefined") {
       try {
         // @ts-expect-error adsbygoogle global array
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -29,9 +30,9 @@ export function AdSlot({
         // Ignore duplicate push
       }
     }
-  }, [enableLiveAds]);
+  }, [active]);
 
-  if (enableLiveAds && !publisherId.includes("00000000")) {
+  if (active) {
     return (
       <div className={`my-6 overflow-hidden text-center ${className}`}>
         <div className="mb-1 text-[10px] uppercase tracking-widest text-zinc-400">

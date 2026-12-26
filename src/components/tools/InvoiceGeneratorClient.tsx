@@ -14,36 +14,62 @@ const CURRENCIES = ["$", "£", "€", "Rs ", "₹", "AED "];
 
 export function InvoiceGeneratorClient() {
   const logoInputRef = useRef<HTMLInputElement>(null);
-  const today = new Date().toISOString().slice(0, 10);
+  React.useEffect(() => {
+    const now = new Date();
+    const date = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join("-");
+    setIssueDate(date);
+    now.setDate(now.getDate() + 14);
+    setDueDate(
+      [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0"),
+      ].join("-"),
+    );
+  }, []);
 
   const [currency, setCurrency] = useState("$");
   const [invoiceNo, setInvoiceNo] = useState("INV-2026-001");
-  const [issueDate, setIssueDate] = useState(today);
-  const [dueDate, setDueDate] = useState(today);
+  const [issueDate, setIssueDate] = useState("");
+  const [dueDate, setDueDate] = useState("");
   const [logoDataUrl, setLogoDataUrl] = useState<string>("");
 
   const [fromDetails, setFromDetails] = useState(
-    "Apex Studio LLC\nbilling@apexstudio.example\nLahore / New York"
+    "Apex Studio LLC\nbilling@apexstudio.example\nLahore / New York",
   );
   const [toDetails, setToDetails] = useState(
-    "BrightWave Commerce Inc.\naccounts@brightwave.example\nAustin, TX 78701"
+    "BrightWave Commerce Inc.\naccounts@brightwave.example\nAustin, TX 78701",
   );
 
   const [items, setItems] = useState<LineItem[]>([
-    { id: "1", description: "UI/UX & Next.js Web Application Build", qty: 1, rate: 1200 },
-    { id: "2", description: "Technical SEO & Performance Audit", qty: 2, rate: 250 },
+    {
+      id: "1",
+      description: "UI/UX & Next.js Web Application Build",
+      qty: 1,
+      rate: 1200,
+    },
+    {
+      id: "2",
+      description: "Technical SEO & Performance Audit",
+      qty: 2,
+      rate: 250,
+    },
   ]);
 
   const [discountPct, setDiscountPct] = useState("0");
   const [taxPct, setTaxPct] = useState("0");
   const [notes, setNotes] = useState(
-    "Payment due within 14 days via Wire Transfer, Wise, or Stripe. Thank you for your business!"
+    "Payment due within 14 days via Wire Transfer, Wise, or Stripe. Thank you for your business!",
   );
 
   const totals = useMemo(() => {
     const subtotal = items.reduce(
       (sum, it) => sum + (Number(it.qty) || 0) * (Number(it.rate) || 0),
-      0
+      0,
     );
     const discRate = Math.max(0, Number(discountPct) || 0);
     const taxRate = Math.max(0, Number(taxPct) || 0);
@@ -80,14 +106,20 @@ export function InvoiceGeneratorClient() {
     ]);
   };
 
-  const updateItem = (id: string, field: keyof LineItem, val: string | number) => {
+  const updateItem = (
+    id: string,
+    field: keyof LineItem,
+    val: string | number,
+  ) => {
     setItems((prev) =>
-      prev.map((it) => (it.id === id ? { ...it, [field]: val } : it))
+      prev.map((it) => (it.id === id ? { ...it, [field]: val } : it)),
     );
   };
 
   const removeItem = (id: string) => {
-    setItems((prev) => (prev.length > 1 ? prev.filter((i) => i.id !== id) : prev));
+    setItems((prev) =>
+      prev.length > 1 ? prev.filter((i) => i.id !== id) : prev,
+    );
   };
 
   const downloadPdf = async () => {
@@ -134,6 +166,13 @@ export function InvoiceGeneratorClient() {
 
     y += Math.max(fromLines.length, toLines.length) * 5 + 10;
 
+    function ensureSpace(height: number) {
+      if (y + height > 282) {
+        doc.addPage();
+        y = 20;
+      }
+    }
+    ensureSpace(18);
     // Table Header
     doc.setFillColor(241, 245, 249);
     doc.rect(15, y - 5, pageW - 30, 9, "F");
@@ -152,15 +191,21 @@ export function InvoiceGeneratorClient() {
     items.forEach((it) => {
       const amt = (Number(it.qty) || 0) * (Number(it.rate) || 0);
       const descWrapped = doc.splitTextToSize(it.description || "Item", 96);
-      doc.text(descWrapped, 18, y);
+      ensureSpace(Math.min(260, descWrapped.length * 5 + 2));
       doc.text(String(it.qty), 125, y, { align: "right" });
       doc.text(fmt(Number(it.rate) || 0), 156, y, { align: "right" });
       doc.text(fmt(amt), pageW - 18, y, { align: "right" });
-      y += Math.max(7, descWrapped.length * 5 + 2);
+      for (const line of descWrapped) {
+        ensureSpace(5);
+        doc.text(line, 18, y);
+        y += 5;
+      }
+      y += 2;
       doc.setDrawColor(226, 232, 240);
       doc.line(15, y - 3, pageW - 15, y - 3);
     });
 
+    ensureSpace(32);
     y += 5;
     doc.setFontSize(9.5);
     doc.setTextColor(71, 85, 105);
@@ -170,7 +215,9 @@ export function InvoiceGeneratorClient() {
     if (totals.discRate > 0) {
       y += 6;
       doc.text(`Discount (${totals.discRate}%):`, 145, y, { align: "right" });
-      doc.text(`-${fmt(totals.discountAmt)}`, pageW - 18, y, { align: "right" });
+      doc.text(`-${fmt(totals.discountAmt)}`, pageW - 18, y, {
+        align: "right",
+      });
     }
 
     if (totals.taxRate > 0) {
@@ -189,6 +236,7 @@ export function InvoiceGeneratorClient() {
     doc.text(fmt(totals.grandTotal), pageW - 18, y + 0.5, { align: "right" });
 
     if (notes.trim()) {
+      ensureSpace(30);
       y += 20;
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9);
@@ -197,7 +245,11 @@ export function InvoiceGeneratorClient() {
       y += 5;
       doc.setFont("helvetica", "normal");
       doc.setTextColor(51, 65, 85);
-      doc.text(doc.splitTextToSize(notes, pageW - 30), 15, y);
+      for (const line of doc.splitTextToSize(notes, pageW - 30)) {
+        ensureSpace(5);
+        doc.text(line, 15, y);
+        y += 5;
+      }
     }
 
     doc.save(`${invoiceNo.replace(/[^a-zA-Z0-9_-]/g, "_") || "invoice"}.pdf`);
@@ -208,10 +260,14 @@ export function InvoiceGeneratorClient() {
       {/* Top Meta Bar */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor="InvoiceGeneratorClient0"
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             Invoice #
           </label>
           <input
+            id="InvoiceGeneratorClient0"
             type="text"
             value={invoiceNo}
             onChange={(e) => setInvoiceNo(e.target.value)}
@@ -219,10 +275,14 @@ export function InvoiceGeneratorClient() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor="InvoiceGeneratorClient1"
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             Currency
           </label>
           <select
+            id="InvoiceGeneratorClient1"
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
             className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
@@ -235,10 +295,14 @@ export function InvoiceGeneratorClient() {
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor="InvoiceGeneratorClient2"
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             Issue Date
           </label>
           <input
+            id="InvoiceGeneratorClient2"
             type="date"
             value={issueDate}
             onChange={(e) => setIssueDate(e.target.value)}
@@ -246,10 +310,14 @@ export function InvoiceGeneratorClient() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor="InvoiceGeneratorClient3"
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             Due Date
           </label>
           <input
+            id="InvoiceGeneratorClient3"
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
@@ -278,10 +346,14 @@ export function InvoiceGeneratorClient() {
       {/* From / Bill To */}
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400">
+          <label
+            htmlFor="InvoiceGeneratorClient4"
+            className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
+          >
             From (Your Business / Name &amp; Address)
           </label>
           <textarea
+            id="InvoiceGeneratorClient4"
             rows={3}
             value={fromDetails}
             onChange={(e) => setFromDetails(e.target.value)}
@@ -289,10 +361,14 @@ export function InvoiceGeneratorClient() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400">
+          <label
+            htmlFor="InvoiceGeneratorClient5"
+            className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
+          >
             Bill To (Client Name &amp; Address)
           </label>
           <textarea
+            id="InvoiceGeneratorClient5"
             rows={3}
             value={toDetails}
             onChange={(e) => setToDetails(e.target.value)}
@@ -312,6 +388,7 @@ export function InvoiceGeneratorClient() {
             className="grid grid-cols-12 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 dark:border-slate-800 dark:bg-slate-950/60"
           >
             <input
+              aria-label="Item description"
               type="text"
               value={it.description}
               onChange={(e) => updateItem(it.id, "description", e.target.value)}
@@ -319,6 +396,7 @@ export function InvoiceGeneratorClient() {
               className="col-span-12 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none sm:col-span-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
             <input
+              aria-label="Quantity"
               type="number"
               min={0}
               step="any"
@@ -328,11 +406,14 @@ export function InvoiceGeneratorClient() {
               className="col-span-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-right font-mono text-xs text-slate-900 outline-none sm:col-span-2 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
             <input
+              aria-label="Unit rate"
               type="number"
               min={0}
               step="any"
               value={it.rate}
-              onChange={(e) => updateItem(it.id, "rate", Number(e.target.value))}
+              onChange={(e) =>
+                updateItem(it.id, "rate", Number(e.target.value))
+              }
               placeholder="Rate"
               className="col-span-4 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-right font-mono text-xs text-slate-900 outline-none sm:col-span-2 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
@@ -341,6 +422,7 @@ export function InvoiceGeneratorClient() {
             </div>
             <button
               type="button"
+              aria-label={`Remove line item ${items.indexOf(it) + 1}`}
               onClick={() => removeItem(it.id)}
               className="col-span-1 flex justify-end text-slate-400 hover:text-rose-500"
             >
@@ -363,24 +445,36 @@ export function InvoiceGeneratorClient() {
         <div className="space-y-3 lg:col-span-7">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label
+                htmlFor="InvoiceGeneratorClient6"
+                className="mb-1 block text-xs font-medium text-slate-500"
+              >
                 Discount (%)
               </label>
               <input
+                id="InvoiceGeneratorClient6"
                 type="number"
                 min={0}
                 max={100}
                 step="any"
                 value={discountPct}
-                onChange={(e) => setDiscountPct(e.target.value)}
+                onChange={(e) =>
+                  setDiscountPct(
+                    Number(e.target.value) > 100 ? "100" : e.target.value,
+                  )
+                }
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
+              <label
+                htmlFor="InvoiceGeneratorClient7"
+                className="mb-1 block text-xs font-medium text-slate-500"
+              >
                 GST / VAT / Tax (%)
               </label>
               <input
+                id="InvoiceGeneratorClient7"
                 type="number"
                 min={0}
                 max={100}
@@ -393,10 +487,14 @@ export function InvoiceGeneratorClient() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">
+            <label
+              htmlFor="InvoiceGeneratorClient8"
+              className="mb-1 block text-xs font-medium text-slate-500"
+            >
               Payment Instructions / Bank / IBAN Notes
             </label>
             <textarea
+              id="InvoiceGeneratorClient8"
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -409,7 +507,9 @@ export function InvoiceGeneratorClient() {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
               <span>Subtotal</span>
-              <span className="font-mono font-semibold">{fmt(totals.subtotal)}</span>
+              <span className="font-mono font-semibold">
+                {fmt(totals.subtotal)}
+              </span>
             </div>
             {totals.discRate > 0 && (
               <div className="flex justify-between text-emerald-600 dark:text-emerald-400">

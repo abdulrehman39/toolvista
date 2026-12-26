@@ -14,11 +14,15 @@ export function CommandPalette() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (commandOpen) {
       setQuery("");
       setSelectedIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
+      const dialog = dialogRef.current!;
+      dialog.showModal();
+      inputRef.current?.focus();
+      return () => dialog.close();
     }
   }, [commandOpen]);
 
@@ -46,6 +50,10 @@ export function CommandPalette() {
     setSelectedIdx(0);
   }, [query]);
 
+  useEffect(() => {
+    if (commandOpen) document.getElementById("tool-result-" + selectedIdx)?.scrollIntoView({ block: "nearest" });
+  }, [commandOpen, selectedIdx, query]);
+
   if (!commandOpen) return null;
 
   const launch = (slug: string) => {
@@ -54,14 +62,16 @@ export function CommandPalette() {
   };
 
   return (
-    <div
+    <dialog ref={dialogRef} aria-label="Find a tool"
+      onCancel={() => setCommandOpen(false)}
       onClick={() => setCommandOpen(false)}
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none flex items-start justify-center bg-black/50 px-4 pt-[12vh] backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
+          if (e.target !== inputRef.current) return;
+          if (e.key === "ArrowDown" && results.length) {
             e.preventDefault();
             setSelectedIdx((i) => Math.min(results.length - 1, i + 1));
           } else if (e.key === "ArrowUp") {
@@ -77,8 +87,10 @@ export function CommandPalette() {
         {/* Search Input */}
         <div className="flex items-center border-b border-zinc-200 px-4 dark:border-zinc-800">
           <Search className="h-4 w-4 shrink-0 text-zinc-400" />
-          <input
+          <input aria-label="Search tools"
             ref={inputRef}
+            role="combobox" aria-expanded="true" aria-controls="tool-results"
+            aria-activedescendant={results[selectedIdx] ? "tool-result-" + selectedIdx : undefined}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -95,7 +107,7 @@ export function CommandPalette() {
         </div>
 
         {/* Results */}
-        <div className="max-h-[360px] overflow-y-auto p-2">
+        <div id="tool-results" role="listbox" aria-label="Tools" className="max-h-[min(55dvh,360px)] overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="py-10 text-center text-xs text-zinc-500">
               No matching tool found for &ldquo;{query}&rdquo;.
@@ -106,9 +118,9 @@ export function CommandPalette() {
               const isPinned = pinnedSlugs.includes(tool.slug);
               return (
                 <button
-                  key={tool.slug}
+                  key={tool.slug} id={"tool-result-" + idx} role="option" aria-selected={active} tabIndex={-1}
                   type="button"
-                  onMouseEnter={() => setSelectedIdx(idx)}
+                  onMouseMove={() => setSelectedIdx(idx)}
                   onClick={() => launch(tool.slug)}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left transition ${
                     active
@@ -147,6 +159,6 @@ export function CommandPalette() {
           <span>{TOOLS.length} local-first tools</span>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

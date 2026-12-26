@@ -89,7 +89,7 @@ export function PasswordGeneratorClient() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-950">
-        <input
+        <input aria-label="Generated password"
           type="text"
           readOnly
           value={password}
@@ -130,7 +130,7 @@ export function PasswordGeneratorClient() {
                 {length}
               </span>
             </div>
-            <input
+            <input aria-label="Password length"
               type="range"
               min={8}
               max={64}

@@ -29,7 +29,7 @@ export function Footer() {
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               {TOOLS.length} browser-native online tools built for instant speed,
-              precision formulas, and 100% local-first privacy.
+              clear formulas, and local file processing.
             </p>
           </div>
 
@@ -134,6 +134,7 @@ export function Footer() {
           <p>
             &copy; {year} {SITE_CONFIG.name} ({SITE_CONFIG.domain.replace("https://", "")}). All rights reserved.
           </p>
+          <button type="button" onClick={() => window.dispatchEvent(new Event("tv-settings"))}>Analytics settings</button>
           <p>Press Ctrl+K anywhere to search all {TOOLS.length} tools</p>
         </div>
       </div>

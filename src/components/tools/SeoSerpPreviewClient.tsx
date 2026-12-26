@@ -136,10 +136,10 @@ export function SeoSerpPreviewClient() {
         <div className="space-y-4 lg:col-span-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="SeoSerpPreviewClient0" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Site / Brand Name
               </label>
-              <input
+              <input id="SeoSerpPreviewClient0"
                 type="text"
                 value={siteName}
                 onChange={(e) => setSiteName(e.target.value)}
@@ -148,10 +148,10 @@ export function SeoSerpPreviewClient() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="SeoSerpPreviewClient1" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Canonical Page URL
               </label>
-              <input
+              <input id="SeoSerpPreviewClient1"
                 type="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
@@ -179,7 +179,7 @@ export function SeoSerpPreviewClient() {
                 {metrics.titleChars} chars • ~{metrics.titlePx} / {metrics.maxTitlePx}px
               </span>
             </div>
-            <input
+            <input aria-label="Page title"
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -220,7 +220,7 @@ export function SeoSerpPreviewClient() {
                 {metrics.descChars} chars • ~{metrics.descPx} / {metrics.maxDescPx}px
               </span>
             </div>
-            <textarea
+            <textarea aria-label="Meta description"
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -245,10 +245,10 @@ export function SeoSerpPreviewClient() {
 
           {/* OG Image URL */}
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="SeoSerpPreviewClient2" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Open Graph / Social Image URL (1200×630 recommended)
             </label>
-            <input
+            <input id="SeoSerpPreviewClient2"
               type="url"
               value={ogImage}
               onChange={(e) => setOgImage(e.target.value)}
@@ -281,7 +281,7 @@ export function SeoSerpPreviewClient() {
         <div className="space-y-4 lg:col-span-6">
           {/* Google SERP Simulator */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
+            <div className="mb-3 flex flex-wrap items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Google Search Result Preview
               </span>

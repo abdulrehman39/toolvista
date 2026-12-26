@@ -202,7 +202,7 @@ export function ToolLayout({
       />
 
       {/* Main Tool Workspace */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900/55">
+      <section data-tool={tool.slug} className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900/55">
         {children}
       </section>
 

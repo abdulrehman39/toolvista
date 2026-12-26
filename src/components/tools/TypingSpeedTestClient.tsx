@@ -230,7 +230,7 @@ export function TypingSpeedTestClient() {
 
       {/* Typing Input Area */}
       <div>
-        <textarea
+        <textarea aria-label="Type the passage"
           ref={inputRef}
           rows={3}
           value={typed}

@@ -99,12 +99,12 @@ export function GstMarginClient() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="GstMarginClient0" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 {taxMode === "exclusive"
                   ? "Net Price (Before Tax)"
                   : "Gross Total (Tax Included)"}
               </label>
-              <input
+              <input id="GstMarginClient0"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -117,10 +117,10 @@ export function GstMarginClient() {
 
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="GstMarginClient1" className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Tax Rate (%)
                 </label>
-                <input
+                <input id="GstMarginClient1"
                   type="number"
                   inputMode="decimal"
                   min={0}
@@ -191,10 +191,10 @@ export function GstMarginClient() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="GstMarginClient2" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Cost Price
               </label>
-              <input
+              <input id="GstMarginClient2"
                 type="number"
                 inputMode="decimal"
                 min={0}
@@ -206,10 +206,10 @@ export function GstMarginClient() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="GstMarginClient3" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Selling Price
               </label>
-              <input
+              <input id="GstMarginClient3"
                 type="number"
                 inputMode="decimal"
                 min={0}

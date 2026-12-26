@@ -10,9 +10,13 @@ function parseIsoYmd(iso: string) {
 }
 
 export function AgeBmiClient() {
-  const todayIso = new Date().toISOString().slice(0, 10);
+  React.useEffect(() => {
+    const now = new Date();
+    const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+    setAsOfDate(date);
+  }, []);
   const [dob, setDob] = useState("2000-01-15");
-  const [asOfDate, setAsOfDate] = useState(todayIso);
+  const [asOfDate, setAsOfDate] = useState("");
 
   const [bmiUnit, setBmiUnit] = useState<"metric" | "imperial">("metric");
   const [heightCmInput, setHeightCmInput] = useState("172");
@@ -129,10 +133,10 @@ export function AgeBmiClient() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="AgeBmiClient0" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Date of Birth
               </label>
-              <input
+              <input id="AgeBmiClient0"
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
@@ -140,10 +144,10 @@ export function AgeBmiClient() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <label htmlFor="AgeBmiClient1" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Target Date
               </label>
-              <input
+              <input id="AgeBmiClient1"
                 type="date"
                 value={asOfDate}
                 onChange={(e) => setAsOfDate(e.target.value)}
@@ -238,10 +242,10 @@ export function AgeBmiClient() {
           {bmiUnit === "metric" ? (
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="AgeBmiClient2" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Height (cm)
                 </label>
-                <input
+                <input id="AgeBmiClient2"
                   type="number"
                   inputMode="decimal"
                   min={50}
@@ -252,10 +256,10 @@ export function AgeBmiClient() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="AgeBmiClient3" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Weight (kg)
                 </label>
-                <input
+                <input id="AgeBmiClient3"
                   type="number"
                   inputMode="decimal"
                   min={10}
@@ -271,10 +275,10 @@ export function AgeBmiClient() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  <label htmlFor="AgeBmiClient4" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                     Feet
                   </label>
-                  <input
+                  <input id="AgeBmiClient4"
                     type="number"
                     inputMode="numeric"
                     min={2}
@@ -285,10 +289,10 @@ export function AgeBmiClient() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  <label htmlFor="AgeBmiClient5" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                     Inches
                   </label>
-                  <input
+                  <input id="AgeBmiClient5"
                     type="number"
                     inputMode="decimal"
                     min={0}
@@ -300,10 +304,10 @@ export function AgeBmiClient() {
                 </div>
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <label htmlFor="AgeBmiClient6" className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Weight (lbs)
                 </label>
-                <input
+                <input id="AgeBmiClient6"
                   type="number"
                   inputMode="decimal"
                   min={30}

@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { ContactFormClient } from "@/components/ContactFormClient";
 
+const title = "Contact Support, Feedback & Tool Requests";
+const description = `Contact the ${SITE_CONFIG.name} team for new online calculator requests, bug reports, feature suggestions, or business and advertising inquiries.`;
+const url = "/contact";
+const images = ["/og-image.png"];
+
 export const metadata: Metadata = {
-  title: "Contact Support, Feedback & Tool Requests",
-  description: `Contact the ${SITE_CONFIG.name} team for new online calculator requests, bug reports, feature suggestions, or business and advertising inquiries.`,
-  alternates: {
-    canonical: "/contact",
-  },
+  title, description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, siteName: SITE_CONFIG.name, type: "website" },
+  twitter: { title, description, images, card: "summary_large_image" },
 };
 
 export default function ContactPage() {
